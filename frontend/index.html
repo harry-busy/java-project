@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#85CED1">
+  <meta name="description" content="Course26 brings student profiles, course registration and academic records together. A Java Programming mini-project.">
+  <title>Course26 — A little more organised.</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/display.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/motion.css">
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="header">
+    <nav aria-label="Main navigation" class="navbar">
+      <div class="nav-left"><a class="nav-pill" href="/courses" data-link>Courses</a><a class="nav-pill" href="/about" data-link>About</a></div>
+      <a class="wordmark" href="/" data-link aria-label="Course26 home">COURSE<span>26</span></a>
+      <div class="nav-right"><span class="nav-note">A little more<br>organised.</span><a class="button black" href="/workspace" data-link>Open workspace <span class="arrow">↗</span></a></div>
+      <button class="mobile-menu" aria-label="Open navigation" aria-expanded="false">Menu <span>+</span></button>
+    </nav>
+    <div class="mobile-panel" hidden><a href="/courses" data-link>Courses ↗</a><a href="/about" data-link>About ↗</a><a href="/workspace" data-link>Workspace ↗</a></div>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <footer class="footer"><div class="footer-top"><span class="eyebrow">That’s enough scrolling.</span><h2>LET’S GET<br>REGISTERED.</h2><a class="button cream" href="/workspace" data-link>Open workspace <span class="arrow">↗</span></a></div><div class="footer-bottom"><a href="/" data-link class="footer-logo">COURSE26</a><div><span>Explore</span><a href="/courses" data-link>Courses</a><a href="/about" data-link>About the project</a></div><div><span>Academic workspace</span><a href="/workspace" data-link>Student records</a><a href="/workspace?tab=enrollments" data-link>Registrations</a></div><p>B.M.S. College of Engineering<br>Java Programming · 23BS5PCJAP</p></div><div class="footer-meta"><span>Built with Java. Made for learning.</span><span>Course26 · Academic mini-project · 2026</span></div></footer>
+  <dialog id="modal" aria-labelledby="modal-title"><div class="modal-top"><span class="eyebrow" id="modal-kicker">Course26 workspace</span><button class="icon-button" id="close-modal" aria-label="Close dialog">×</button></div><div id="modal-content"></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

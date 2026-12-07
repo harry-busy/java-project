@@ -1,0 +1,9 @@
+.git
+.vercel
+.env
+.env.*
+build
+data
+lib
+node_modules
+docs

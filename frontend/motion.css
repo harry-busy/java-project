@@ -1,0 +1,101 @@
+/* Loaded after style.css. Every rule is opt-in to the enhanced home route. */
+.hero.motion-hero {
+  --motion-ribbon-height: clamp(180px, 22vw, 300px);
+  min-height: 1180px;
+}
+.motion-hero h1 > span { transform-origin: center bottom; }
+.motion-hero .hero-caption { bottom: calc(var(--motion-ribbon-height) - 20px); z-index: 3; }
+.motion-marquee {
+  position: absolute;
+  z-index: 2;
+  width: calc(100% + 4px);
+  height: var(--motion-ribbon-height);
+  left: -2px;
+  bottom: -2px;
+  pointer-events: none;
+  overflow: hidden;
+}
+.motion-marquee svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.motion-marquee-band { fill: none; stroke: #85ced1; stroke-width: 100px; stroke-linecap: round; }
+.motion-marquee-text { fill: #000; font: 700 48px var(--display, sans-serif); letter-spacing: .2px; }
+.intro.motion-intro {
+  padding: 0;
+  height: calc(100svh + var(--motion-pin-extra, 0px));
+  position: relative;
+}
+.motion-intro-stage {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+  padding: 110px 12% 95px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.motion-intro p.reveal {
+  opacity: 1;
+  transform: none;
+  max-width: 1120px;
+  font-family: var(--display, sans-serif);
+  font-size: clamp(34px, 4.25vw, 67px);
+  line-height: 1.07;
+  letter-spacing: -.025em;
+  margin: 36px 0 48px;
+}
+.motion-intro p em { color: inherit; }
+.motion-word { opacity: var(--motion-word-opacity, 1); }
+.motion-intro-stage .floating-tag {
+  color: #000;
+  position: absolute;
+  left: 10%;
+  top: 64%;
+  bottom: auto;
+  transform: rotate(-7deg);
+  z-index: 1;
+}
+.motion-intro-stage .floating-tag:last-child {
+  right: 11%;
+  left: auto;
+  top: 28%;
+  bottom: auto;
+  transform: rotate(6deg);
+}
+.motion-services .service-list { position: relative; isolation: isolate; }
+.motion-service-path { position: absolute; inset: -5% 5%; z-index: -1; pointer-events: none; overflow: hidden; opacity: .13; }
+.motion-service-path svg { width: 100%; height: 100%; display: block; }
+.motion-service-path path { fill: none; stroke: #000; stroke-width: 9; stroke-linecap: round; }
+.motion-services .service-row { position: relative; }
+.motion-footer .footer-logo { transform-origin: left bottom; }
+@media (min-width: 1001px) {
+  .motion-faq .faq-heading { position: sticky; top: 110px; align-self: start; }
+}
+@media (max-width: 1000px) {
+  .hero.motion-hero { min-height: 980px; }
+  .motion-intro-stage { padding-left: 9%; padding-right: 9%; }
+  .motion-intro p.reveal { font-size: clamp(34px, 5.5vw, 56px); }
+}
+@media (max-width: 650px) {
+  .hero.motion-hero { height: 920px; min-height: 920px; --motion-ribbon-height: 150px; }
+  .motion-hero .hero-caption { bottom: 148px; font-size: 11px; }
+  .motion-marquee { width: 180%; left: -40%; }
+  .motion-marquee-text { font-size: 52px; }
+  .motion-intro-stage { padding: 95px 7% 75px; }
+  .motion-intro p.reveal { font-size: clamp(30px, 8.5vw, 39px); margin: 30px 0 40px; }
+  .motion-intro-stage .floating-tag { left: 4%; top: auto; bottom: 13%; font-size: 11px; padding: 8px 13px; }
+  .motion-intro-stage .floating-tag:last-child { top: 17%; right: 5%; bottom: auto; }
+  .motion-service-path { inset: 0 -15%; opacity: .09; }
+}
+@media (max-height: 559px) {
+  .intro.motion-intro { height: auto; }
+  .motion-intro-stage { position: relative; min-height: 0; padding-top: 100px; padding-bottom: 110px; }
+  .motion-intro-stage .floating-tag { top: auto; bottom: 40px; }
+  .motion-intro-stage .floating-tag:last-child { top: 45px; bottom: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro.motion-intro { height: auto; }
+  .motion-intro-stage { position: relative; min-height: 0; padding-top: 110px; padding-bottom: 120px; }
+  .motion-word { opacity: 1 !important; }
+  .motion-marquee animate { display: none; }
+  .motion-faq .faq-heading { position: static; }
+}
