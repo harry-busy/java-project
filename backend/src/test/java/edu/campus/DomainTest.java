@@ -154,6 +154,7 @@ public final class DomainTest {
       new JdbcRepository("postgresql://user:password@localhost:5432/postgres", "", "");
       new JdbcRepository("jdbc:postgresql://localhost:5432/postgres", "user", "password");
       checks += 2;
+      jdbcConfigurationChecks();
       try {
         new JdbcRepository("https://wrong.example", "", "");
         throw new AssertionError("Accepted non-PostgreSQL URL");
@@ -198,11 +199,148 @@ public final class DomainTest {
         check(Files.readString(corrupt).equals("broken"), "Corrupt storage is preserved");
       }
       System.out.println(
-          "PASS: " + checks + " domain, persistence, JSON and synchronized concurrency checks.");
+          "PASS: "
+              + checks
+              + " domain, persistence, JSON, JDBC configuration and synchronized concurrency"
+              + " checks.");
     } finally {
       try (var paths = Files.walk(dir)) {
         for (Path p : paths.sorted(Comparator.reverseOrder()).toList()) Files.deleteIfExists(p);
       }
+    }
+  }
+
+  /** Offline assertions: no network connection and no real credentials are used. */
+  private static void jdbcConfigurationChecks() throws Exception {
+    String endpoint = "jdbc:postgresql://pooler.example.com:5432/postgres";
+    JdbcRepository query =
+        new JdbcRepository(endpoint + "?user=postgres.projectref&password=url-fixture", "", "");
+    check(
+        query.connectionUrl().equals(endpoint)
+            && query.connectionProperties().getProperty("user").equals("postgres.projectref")
+            && query.connectionProperties().getProperty("password").equals("url-fixture"),
+        "Session-pooler URL credentials are extracted and removed from URL");
+    JdbcRepository overridden =
+        new JdbcRepository(
+            endpoint + "?user=wrong-role&password=[YOUR-PASSWORD]",
+            "postgres.projectref",
+            "env-fixture");
+    check(
+        overridden.connectionProperties().getProperty("user").equals("postgres.projectref")
+            && overridden.connectionProperties().getProperty("password").equals("env-fixture"),
+        "Explicit environment credentials override copied query placeholders");
+    JdbcRepository uri =
+        new JdbcRepository(
+            "postgresql://url-role:url-fixture@pooler.example.com:5432/postgres",
+            "postgres.projectref",
+            "env-fixture");
+    check(
+        uri.connectionProperties().getProperty("user").equals("postgres.projectref")
+            && uri.connectionProperties().getProperty("password").equals("env-fixture"),
+        "Explicit credentials also override URI userinfo");
+    JdbcRepository encoded =
+        new JdbcRepository(
+            endpoint + "?user=postgres.projectref&password=fixture%2B%26%20value", "", "");
+    check(
+        encoded.connectionProperties().getProperty("password").equals("fixture+& value"),
+        "URL credentials are percent-decoded exactly once");
+    JdbcRepository plus =
+        new JdbcRepository(
+            "postgres://postgres.projectref:fixture+plus@pooler.example.com:5432/postgres", "", "");
+    check(
+        plus.connectionProperties().getProperty("password").equals("fixture+plus"),
+        "Literal plus in URI userinfo remains a plus");
+    JdbcRepository options =
+        new JdbcRepository(
+            endpoint
+                + "?user=postgres.projectref&password=fixture&connectTimeout=7&ApplicationName=Course%2026",
+            "",
+            "");
+    check(
+        options.connectionUrl().equals(endpoint + "?connectTimeout=7&ApplicationName=Course%2026"),
+        "Noncredential connection parameters retain their encoding");
+    JdbcRepository tls =
+        new JdbcRepository(
+            endpoint
+                + "?sslmode=require&ssl=false&sslfactory=NonValidatingFactory&sslhostnameverifier=NoCheck",
+            "postgres.projectref",
+            "fixture",
+            null);
+    check(
+        tls.connectionUrl().equals(endpoint),
+        "URL parameters cannot override verified TLS settings");
+    check(
+        tls.connectionProperties().getProperty("sslmode").equals("verify-full"),
+        "Certificate and hostname verification remain required");
+    check(
+        tls.connectionProperties()
+            .getProperty("sslfactory")
+            .equals("org.postgresql.ssl.DefaultJavaSSLFactory"),
+        "TLS uses the Java trust store");
+    JdbcRepository rawPassword =
+        new JdbcRepository(endpoint, "postgres.projectref", " fixture +&=# ");
+    check(
+        rawPassword.connectionProperties().getProperty("password").equals(" fixture +&=# "),
+        "Separate environment passwords are not trimmed or URL-decoded");
+    try {
+      new JdbcRepository(endpoint + "?user=postgres.projectref&password=[YOUR-PASSWORD]", "", "");
+      throw new AssertionError("Unreplaced password placeholder accepted");
+    } catch (IllegalArgumentException expected) {
+      check(
+          expected.getMessage().contains("placeholders"),
+          "Unreplaced credentials fail before connecting");
+    }
+    try {
+      new JdbcRepository(endpoint + "?password=private-fixture%", "", "");
+      throw new AssertionError("Malformed URL accepted");
+    } catch (IllegalArgumentException expected) {
+      check(
+          !expected.getMessage().contains("private-fixture") && expected.getCause() == null,
+          "Invalid URL errors do not expose URL credentials");
+    }
+    JdbcRepository ipv6 =
+        new JdbcRepository("jdbc:postgresql://[::1]:5432/postgres", "test", "fixture");
+    check(
+        ipv6.connectionUrl().equals("jdbc:postgresql://[::1]:5432/postgres"),
+        "IPv6 endpoints keep exactly one bracket pair");
+    try {
+      new JdbcRepository("not-a-postgresql-url", "", "");
+      throw new AssertionError("Missing URL scheme accepted");
+    } catch (IllegalArgumentException expected) {
+      check(true, "Missing URL scheme reports a configuration error");
+    }
+    Path rootCertificate = Path.of("database/supabase-ca.crt").toAbsolutePath().normalize();
+    check(Files.isRegularFile(rootCertificate), "The project CA certificate is present");
+    JdbcRepository scoped =
+        new JdbcRepository(
+            endpoint + "?sslmode=require&sslrootcert=untrusted-query-file.crt",
+            "postgres.projectref",
+            "fixture",
+            rootCertificate.toString());
+    check(
+        scoped.connectionUrl().equals(endpoint)
+            && scoped
+                .connectionProperties()
+                .getProperty("sslrootcert")
+                .equals(rootCertificate.toString()),
+        "Explicit root certificate cannot be overridden by URL parameters");
+    check(
+        scoped.connectionProperties().getProperty("sslmode").equals("verify-full")
+            && scoped
+                .connectionProperties()
+                .getProperty("sslfactory")
+                .equals("org.postgresql.ssl.LibPQFactory"),
+        "Scoped CA configuration retains certificate and hostname verification");
+    try {
+      new JdbcRepository(
+          endpoint,
+          "postgres.projectref",
+          "fixture",
+          rootCertificate.resolveSibling("missing-course26-ca.crt").toString());
+      throw new AssertionError("Missing explicit CA file accepted");
+    } catch (IllegalArgumentException expected) {
+      check(
+          expected.getMessage().contains("readable CA"), "Missing CA file fails before connecting");
     }
   }
 }

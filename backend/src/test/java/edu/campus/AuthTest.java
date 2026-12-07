@@ -22,6 +22,20 @@ public final class AuthTest {
     return client.send(b.GET().build(), HttpResponse.BodyHandlers.ofString());
   }
 
+  private static HttpResponse<String> laboratory(HttpClient client, String base, String token)
+      throws Exception {
+    var request =
+        HttpRequest.newBuilder(URI.create(base + "/api/demo/concurrency"))
+            .timeout(Duration.ofSeconds(10))
+            .header("Content-Type", "application/json");
+    if (token != null) request.header("Authorization", "Bearer " + token);
+    return client.send(
+        request
+            .POST(HttpRequest.BodyPublishers.ofString("{\"capacity\":1,\"contenders\":2}"))
+            .build(),
+        HttpResponse.BodyHandlers.ofString());
+  }
+
   public static void main(String[] args) throws Exception {
     if (args.length > 0 && args[0].equals("fixture")) {
       StudentService service =
@@ -85,7 +99,7 @@ public final class AuthTest {
       pb.environment().put("DATA_FILE", dir.resolve("auth.json").toString());
       pb.environment().put("FRONTEND_DIR", dir.toString());
       pb.redirectErrorStream(true);
-      pb.redirectOutput(dir.resolve("auth.log").toFile());
+      pb.redirectOutput(ProcessBuilder.Redirect.DISCARD);
       process = pb.start();
       HttpClient client = HttpClient.newHttpClient();
       String base = "http://127.0.0.1:" + port;
@@ -120,16 +134,23 @@ public final class AuthTest {
           config.body().contains("sb_publishable_test_only")
               && !config.body().contains("allowed-uuid"),
           "Public config excludes admin allowlist");
-      var deniedLab =
-          client.send(
-              HttpRequest.newBuilder(URI.create(base + "/api/demo/concurrency"))
-                  .header("Content-Type", "application/json")
-                  .POST(HttpRequest.BodyPublishers.ofString("{\"capacity\":1,\"contenders\":3}"))
-                  .build(),
-              HttpResponse.BodyHandlers.ofString());
-      check(deniedLab.statusCode() == 403, "Synthetic laboratory is disabled in live mode");
+      check(
+          laboratory(client, base, null).statusCode() == 401,
+          "Live laboratory rejects a missing administrator session");
+      check(
+          laboratory(client, base, "verified-outsider").statusCode() == 403,
+          "Live laboratory rejects a verified nonadministrator");
+      var allowedLab = laboratory(client, base, "verified-admin");
+      check(
+          allowedLab.statusCode() == 200, "Verified administrator may run the isolated laboratory");
+      Object experiment = Json.object(allowedLab.body()).get("data");
+      check(
+          experiment instanceof Map<?, ?> data
+              && ((Number) data.get("successes")).intValue() == 1
+              && ((Number) data.get("rejected")).intValue() == 1,
+          "Authorized live-mode laboratory runs the actual one-seat two-contender experiment");
       System.out.println(
-          "PASS: 8 live-mode authorization checks against a mock identity provider.");
+          "PASS: 11 live-mode authorization checks against a mock identity provider.");
     } finally {
       identity.stop(0);
       if (process != null) {

@@ -176,9 +176,7 @@ public final class ApiServer {
   private void api(HttpExchange x, String path) throws Exception {
     String method = x.getRequestMethod();
     if (method.equals("POST") && path.equals("/api/demo/concurrency")) {
-      if (live)
-        throw new RegistrationException(
-            "The concurrency laboratory is available only in synthetic demo mode", 403);
+      if (live) authorize(x);
       Map<String, Object> input = body(x);
       if (!input.keySet().equals(Set.of("capacity", "contenders")))
         throw new RegistrationException("Provide capacity and contenders only");

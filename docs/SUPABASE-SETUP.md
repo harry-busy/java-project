@@ -20,7 +20,7 @@ The application checks the verified Auth user ID against this server-side allowl
 
 ## 3. Get the database connection details
 
-Click **Connect** in the project dashboard. Choose the PostgreSQL connection details and **Session pooler** if your laptop or later host needs IPv4. Copy the host, port, database and user exactly as shown. The user often contains the project reference; use the value from your own dashboard.
+Click **Connect** in the project dashboard. In the chooser shown in the current dashboard, select **Direct — Connection string** (the third tile, between Server and ORM). The Framework tab is for client-library examples. Inside the connection-string panel, look for the method/connection-type selector and choose **Session pooler** if available. Copy the host, port, database and user exactly as shown. The user often contains the project reference; use the value from your own dashboard. If your panel has different options, inspect those options before choosing a connection method.
 
 Use the **database password**, which is separate from your Supabase login and administrator Auth password. Put it only in the ignored local `.env` file or a hosting secret editor, never in a GitHub file, screenshot or chat.
 

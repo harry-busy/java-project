@@ -61,7 +61,7 @@ public final class HttpTest {
       pb.environment().put("DATA_FILE", dir.resolve("data.json").toString());
       pb.environment().put("FRONTEND_DIR", frontend.toString());
       pb.environment().remove("DATABASE_URL");
-      pb.redirectOutput(dir.resolve("server.log").toFile());
+      pb.redirectOutput(ProcessBuilder.Redirect.DISCARD);
       pb.redirectErrorStream(true);
       process = pb.start();
       String base = "http://127.0.0.1:" + port;
