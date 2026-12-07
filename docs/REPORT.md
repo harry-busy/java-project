@@ -14,7 +14,7 @@ Course: **23BS5PCJAP: Java Programming**
 
 Student information, course details and enrollment records need to remain consistent while users create, update and search them. A registration must identify a real student and course, reject duplicates, respect course capacity and preserve a useful academic record when a student withdraws. Keeping separate lists makes these relationships difficult to maintain and verify.
 
-This project implements those operations in Java. A console interface satisfies the assignment's core requirement, while a responsive web interface provides a second way to use the same service. Supabase PostgreSQL is the hosted persistence option; an explicitly labeled local file mode supports demonstrations with synthetic data.
+This project implements those operations in Java. A console interface satisfies the assignment's core requirement, while a responsive web interface provides a second way to use the same service. Supabase PostgreSQL is the active hosted store; an explicitly labeled local file mode supports demonstrations with synthetic data.
 
 ## 2. Objectives and scope
 
@@ -51,7 +51,7 @@ One student can have many enrollments, and one course can have many enrollments.
 
 ### Deployment
 
-The public Java demo is deployed at [Course26](https://course26-ruddy.vercel.app), with Java **21.0.13.1** verified through its health endpoint. One container serves the frontend and API on the same origin. It currently uses synthetic demo records and container-local file storage. Durable Supabase PostgreSQL connection, schema application and real administrator verification remain pending; container files must not be treated as durable institutional records.
+The live Java application is deployed at [Course26](https://course26-ruddy.vercel.app), with Java **21.0.13.1** verified through its health endpoint. One container serves the frontend and API on the same origin. Production health confirms live PostgreSQL persistence. Real JDBC checks verified TLS, credentials, schema/RLS and six-course write/read; no student records were seeded. Container-local files are not used as the live record store.
 
 The large editable diagram is provided in `system-flow.excalidraw`; its SVG companion and the Mermaid definitions in `DIAGRAMS.md` support reports and presentations.
 
@@ -134,7 +134,7 @@ This global revision design is straightforward for a small project and protects 
 
 ## 6. Demonstration and verification record
 
-The backend passed **72 local checks**: **38** domain/persistence/JSON/concurrency, **26** HTTP integration and **8** authorization checks against a **mock identity provider**. The public Java deployment is verified; real Supabase connectivity remains unverified.
+The backend passed **93 local checks**: **56** domain/persistence/JSON/JDBC/concurrency, **26** HTTP integration and **11** authorization checks against a **mock identity provider**. Production health confirms live PostgreSQL on Java 21.0.13.1; the user confirmed administrator sign-in opens the live workspace.
 
 | Area | Verified result |
 | --- | --- |
@@ -144,7 +144,7 @@ The backend passed **72 local checks**: **38** domain/persistence/JSON/concurren
 | Local persistence | File-backed state survived a new service instance; stale writes and corrupt data were rejected |
 | HTTP behavior | Creation/editing/enrollment/records, duplicate 409, malformed JSON 400 and unknown route 404 passed |
 | Static assets/security | MIME types, SPA routing, demo mode, no-store and CSP passed |
-| Authorization | Mock provider: missing/forged tokens and outsiders rejected; allowlisted user accepted |
+| Authorization | Mock provider: missing/forged tokens and outsiders rejected; allowlisted user and isolated live-mode lab accepted |
 
 ### Verified browser workflow
 
@@ -154,11 +154,11 @@ The actual web interface was used to create **Demo QA Student**. **Rohan** was r
 | --- | --- | --- | --- |
 | Data Structures | 3 | Completed | A |
 
-This browser flow used synthetic data. The published `/demo` runs actual concurrent Java service calls against an isolated temporary file, reports worker timings and preserves the main records.
+This browser flow used synthetic demo data, not real student records. The `/demo` experiment uses an isolated temporary file; live mode requires an allowlisted administrator.
 
 ### Configuration and deployment status
 
-The Vercel demo is online at [course26-ruddy.vercel.app](https://course26-ruddy.vercel.app). Supabase setup SQL has been supplied; schema, JDBC connection and administrator verification are pending. **No real Supabase write/read or real-provider authentication is claimed.** The 14-slide Canva deck has been saved; larger-font and expanded-content revisions are in progress.
+Production health confirms mode live, PostgreSQL persistence and Java 21.0.13.1; the catalogue returns six Supabase courses. Unauthenticated student, enrollment and laboratory requests return 401. The user confirmed administrator sign-in opens the live workspace. The [10-slide Canva presentation](https://www.canva.com/d/UPyJetYWm4X9YAU) has all text at least 36 px and no viva slides; the corrected 93-check results and confirmed live sign-in are saved. Native export was not completed; no PPTX file is claimed.
 
 Test sources: `DomainTest`, `HttpTest` and `AuthTest` in `backend/src/test/java/edu/campus/`.
 
@@ -170,11 +170,11 @@ Java connects student records, courses and enrollment decisions through one shar
 
 Local file mode supports the academic demonstration. Live mode is implemented for JDBC PostgreSQL persistence and verified, allowlisted Supabase administrators. The web interface supplements the required console program; both call the same service.
 
-The global revision approach favors clarity over high write throughput. Student self-service, prerequisites, timetable conflicts and institutional grade approval are extensions. The 72 local backend checks and documented browser flow passed. The Java demo is published on Vercel; durable Supabase verification remains pending. The saved 14-slide Canva deck is being revised for larger fonts and expanded content.
+The global revision approach favors clarity over high write throughput. Student self-service, prerequisites, timetable conflicts and institutional grade approval are extensions. The 93 local backend checks and documented browser flow passed. Supabase TLS/schema/RLS and JDBC write/read are verified; production health and the six-course catalogue confirm live PostgreSQL. The user confirmed administrator sign-in opens the live workspace.
 
 ## 8. Submission package and presentation
 
-The repository includes the Java source, web source, database schema, run/deployment guidance, concept map, editable system flowchart and a 30-question viva guide. A 14-slide Canva deck based on the supplied reference has been saved. Larger-font and expanded-content revisions are in progress; slide-content notes are included in the repository. Team details are recorded above; verify the final printed spelling before submission.
+The repository includes the Java source, web source, database schema, run/deployment guidance, concept map, editable system flowchart and a 30-question viva guide. The Canva presentation has 10 slides with text at least 36 px and no viva slides; its corrected results wording is saved and verified. Native export was not completed, so a PPTX file is not claimed; slide-content notes remain in the repository. Team details are recorded above; verify the final printed spelling before submission.
 
 Every team member should be able to trace one registration from console/browser input to the Java service and repository, explain why duplicate/capacity checks exist, and point to each required Java concept in the source.
 

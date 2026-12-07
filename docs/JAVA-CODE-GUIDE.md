@@ -1,6 +1,6 @@
 # Course26 - Java requirement code guide
 
-Source snapshot: `270080fe8558bf2ae47bec2734c304a4ead34c46`. All code is read from this immutable Git commit, not reconstructed pseudocode.
+Source snapshot: `6be20512ba44785cc94bd1fb4bdcb8c9093bd8e2`. All code is read from this immutable Git commit, not reconstructed pseudocode.
 
 Student and Course Management System - 23BS5PCJAP, B.M.S. College of Engineering, CSBS.
 
@@ -25,7 +25,7 @@ Line numbers refer to original repository files. PDF soft wraps repeat the sourc
 <a id="unit1-classes"></a>
 ## Unit 1 - Classes and constructors
 
-Requirement: at least five classes, constructors, method overloading, and appropriate use of this and static. This snapshot has 15 handwritten main Java source files: 11 ordinary class declarations, two record classes and two interfaces. Even without counting records or interfaces, the five-class threshold is satisfied.
+Requirement: at least five classes, constructors, method overloading, and appropriate use of this and static. This snapshot has 15 handwritten main Java source files: 11 ordinary top-level class declarations, two record classes and two interfaces. Even without counting records or interfaces, the five-class threshold is satisfied.
 
 Distinct classes to point out: Person holds identity; Student adds academic fields; ScholarshipStudent specializes behavior; StudentService owns registration rules; ConsoleApp and ApiServer provide two interfaces; FileRepository and JdbcRepository save records.
 
@@ -33,7 +33,7 @@ The full Student constructor first calls super(id, name, email), then assigns ac
 
 ### Two constructors, super(...), this.field and this(...)
 
-Source: [backend/src/main/java/edu/campus/Student.java, lines 5-24](https://github.com/harry-busy/java-project/blob/270080fe8558bf2ae47bec2734c304a4ead34c46/backend/src/main/java/edu/campus/Student.java#L5-L24)
+Source: [backend/src/main/java/edu/campus/Student.java, lines 5-24](https://github.com/harry-busy/java-project/blob/6be20512ba44785cc94bd1fb4bdcb8c9093bd8e2/backend/src/main/java/edu/campus/Student.java#L5-L24)
 
 ```java
 public class Student extends Person {
@@ -69,7 +69,7 @@ MAX_SEMESTER is static final because one class-level limit is shared by every se
 
 ### Class-level constant, constructor and current-object field
 
-Source: [backend/src/main/java/edu/campus/StudentService.java, lines 8-23](https://github.com/harry-busy/java-project/blob/270080fe8558bf2ae47bec2734c304a4ead34c46/backend/src/main/java/edu/campus/StudentService.java#L8-L23)
+Source: [backend/src/main/java/edu/campus/StudentService.java, lines 8-23](https://github.com/harry-busy/java-project/blob/6be20512ba44785cc94bd1fb4bdcb8c9093bd8e2/backend/src/main/java/edu/campus/StudentService.java#L8-L23)
 
 ```java
 public final class StudentService {
@@ -92,7 +92,7 @@ public final class StudentService {
 
 ### Actual saveStudent overloads
 
-Source: [backend/src/main/java/edu/campus/StudentService.java, lines 91-102](https://github.com/harry-busy/java-project/blob/270080fe8558bf2ae47bec2734c304a4ead34c46/backend/src/main/java/edu/campus/StudentService.java#L91-L102)
+Source: [backend/src/main/java/edu/campus/StudentService.java, lines 91-102](https://github.com/harry-busy/java-project/blob/6be20512ba44785cc94bd1fb4bdcb8c9093bd8e2/backend/src/main/java/edu/campus/StudentService.java#L91-L102)
 
 ```java
   public synchronized Map<String, Object> saveStudent(Map<String, Object> input)
@@ -111,7 +111,7 @@ Source: [backend/src/main/java/edu/campus/StudentService.java, lines 91-102](htt
 
 ### Actual saveCourse overloads
 
-Source: [backend/src/main/java/edu/campus/StudentService.java, lines 129-141](https://github.com/harry-busy/java-project/blob/270080fe8558bf2ae47bec2734c304a4ead34c46/backend/src/main/java/edu/campus/StudentService.java#L129-L141)
+Source: [backend/src/main/java/edu/campus/StudentService.java, lines 129-141](https://github.com/harry-busy/java-project/blob/6be20512ba44785cc94bd1fb4bdcb8c9093bd8e2/backend/src/main/java/edu/campus/StudentService.java#L129-L141)
 
 ```java
   public synchronized Map<String, Object> saveCourse(Map<String, Object> m)
@@ -140,7 +140,7 @@ Reportable declares the summary() contract. Person implements a general summary 
 
 ### Behavior contract
 
-Source: [backend/src/main/java/edu/campus/Reportable.java, lines 1-5](https://github.com/harry-busy/java-project/blob/270080fe8558bf2ae47bec2734c304a4ead34c46/backend/src/main/java/edu/campus/Reportable.java#L1-L5)
+Source: [backend/src/main/java/edu/campus/Reportable.java, lines 1-5](https://github.com/harry-busy/java-project/blob/6be20512ba44785cc94bd1fb4bdcb8c9093bd8e2/backend/src/main/java/edu/campus/Reportable.java#L1-L5)
 
 ```java
 package edu.campus;
@@ -152,7 +152,7 @@ public interface Reportable {
 
 ### Abstract base class
 
-Source: [backend/src/main/java/edu/campus/Person.java, lines 1-30](https://github.com/harry-busy/java-project/blob/270080fe8558bf2ae47bec2734c304a4ead34c46/backend/src/main/java/edu/campus/Person.java#L1-L30)
+Source: [backend/src/main/java/edu/campus/Person.java, lines 1-30](https://github.com/harry-busy/java-project/blob/6be20512ba44785cc94bd1fb4bdcb8c9093bd8e2/backend/src/main/java/edu/campus/Person.java#L1-L30)
 
 ```java
 package edu.campus;
@@ -189,7 +189,7 @@ public abstract class Person implements Reportable {
 
 ### First extends link and role override
 
-Source: [backend/src/main/java/edu/campus/Student.java, lines 5-24](https://github.com/harry-busy/java-project/blob/270080fe8558bf2ae47bec2734c304a4ead34c46/backend/src/main/java/edu/campus/Student.java#L5-L24)
+Source: [backend/src/main/java/edu/campus/Student.java, lines 5-24](https://github.com/harry-busy/java-project/blob/6be20512ba44785cc94bd1fb4bdcb8c9093bd8e2/backend/src/main/java/edu/campus/Student.java#L5-L24)
 
 ```java
 public class Student extends Person {
@@ -216,7 +216,7 @@ public class Student extends Person {
 
 ### Second extends link and overridden behavior
 
-Source: [backend/src/main/java/edu/campus/ScholarshipStudent.java, lines 1-18](https://github.com/harry-busy/java-project/blob/270080fe8558bf2ae47bec2734c304a4ead34c46/backend/src/main/java/edu/campus/ScholarshipStudent.java#L1-L18)
+Source: [backend/src/main/java/edu/campus/ScholarshipStudent.java, lines 1-18](https://github.com/harry-busy/java-project/blob/6be20512ba44785cc94bd1fb4bdcb8c9093bd8e2/backend/src/main/java/edu/campus/ScholarshipStudent.java#L1-L18)
 
 ```java
 package edu.campus;
@@ -250,7 +250,7 @@ The course menu also invokes summary() through Reportable, showing that the inte
 
 ### Console call through an interface reference
 
-Source: [backend/src/main/java/edu/campus/ConsoleApp.java, lines 41-46](https://github.com/harry-busy/java-project/blob/270080fe8558bf2ae47bec2734c304a4ead34c46/backend/src/main/java/edu/campus/ConsoleApp.java#L41-L46)
+Source: [backend/src/main/java/edu/campus/ConsoleApp.java, lines 41-46](https://github.com/harry-busy/java-project/blob/6be20512ba44785cc94bd1fb4bdcb8c9093bd8e2/backend/src/main/java/edu/campus/ConsoleApp.java#L41-L46)
 
 ```java
             case "1" -> {
@@ -263,7 +263,7 @@ Source: [backend/src/main/java/edu/campus/ConsoleApp.java, lines 41-46](https://
 
 ### Factory preserves the concrete student type
 
-Source: [backend/src/main/java/edu/campus/Student.java, lines 57-67](https://github.com/harry-busy/java-project/blob/270080fe8558bf2ae47bec2734c304a4ead34c46/backend/src/main/java/edu/campus/Student.java#L57-L67)
+Source: [backend/src/main/java/edu/campus/Student.java, lines 57-67](https://github.com/harry-busy/java-project/blob/6be20512ba44785cc94bd1fb4bdcb8c9093bd8e2/backend/src/main/java/edu/campus/Student.java#L57-L67)
 
 ```java
   public static Student fromMap(Map<String, Object> m) {
@@ -281,7 +281,7 @@ Source: [backend/src/main/java/edu/campus/Student.java, lines 57-67](https://git
 
 ### Course summary through the same interface
 
-Source: [backend/src/main/java/edu/campus/ConsoleApp.java, lines 62-73](https://github.com/harry-busy/java-project/blob/270080fe8558bf2ae47bec2734c304a4ead34c46/backend/src/main/java/edu/campus/ConsoleApp.java#L62-L73)
+Source: [backend/src/main/java/edu/campus/ConsoleApp.java, lines 62-73](https://github.com/harry-busy/java-project/blob/6be20512ba44785cc94bd1fb4bdcb8c9093bd8e2/backend/src/main/java/edu/campus/ConsoleApp.java#L62-L73)
 
 ```java
             case "3" -> {
@@ -300,7 +300,7 @@ Source: [backend/src/main/java/edu/campus/ConsoleApp.java, lines 62-73](https://
 
 ### Executable evidence for overriding at runtime
 
-Source: [backend/src/test/java/edu/campus/DomainTest.java, lines 149-153](https://github.com/harry-busy/java-project/blob/270080fe8558bf2ae47bec2734c304a4ead34c46/backend/src/test/java/edu/campus/DomainTest.java#L149-L153)
+Source: [backend/src/test/java/edu/campus/DomainTest.java, lines 149-153](https://github.com/harry-busy/java-project/blob/6be20512ba44785cc94bd1fb4bdcb8c9093bd8e2/backend/src/test/java/edu/campus/DomainTest.java#L149-L153)
 
 ```java
       Reportable student =
@@ -323,7 +323,7 @@ The service validates before committing. These actual lines reject invalid stude
 
 ### User-defined package declaration
 
-Source: [backend/src/main/java/edu/campus/Student.java, lines 1-7](https://github.com/harry-busy/java-project/blob/270080fe8558bf2ae47bec2734c304a4ead34c46/backend/src/main/java/edu/campus/Student.java#L1-L7)
+Source: [backend/src/main/java/edu/campus/Student.java, lines 1-7](https://github.com/harry-busy/java-project/blob/6be20512ba44785cc94bd1fb4bdcb8c9093bd8e2/backend/src/main/java/edu/campus/Student.java#L1-L7)
 
 ```java
 package edu.campus;
@@ -337,7 +337,7 @@ public class Student extends Person {
 
 ### Checked exception and overloaded constructors
 
-Source: [backend/src/main/java/edu/campus/RegistrationException.java, lines 1-19](https://github.com/harry-busy/java-project/blob/270080fe8558bf2ae47bec2734c304a4ead34c46/backend/src/main/java/edu/campus/RegistrationException.java#L1-L19)
+Source: [backend/src/main/java/edu/campus/RegistrationException.java, lines 1-19](https://github.com/harry-busy/java-project/blob/6be20512ba44785cc94bd1fb4bdcb8c9093bd8e2/backend/src/main/java/edu/campus/RegistrationException.java#L1-L19)
 
 ```java
 package edu.campus;
@@ -363,7 +363,7 @@ public final class RegistrationException extends Exception {
 
 ### throws declaration and meaningful throw conditions
 
-Source: [backend/src/main/java/edu/campus/StudentService.java, lines 96-119](https://github.com/harry-busy/java-project/blob/270080fe8558bf2ae47bec2734c304a4ead34c46/backend/src/main/java/edu/campus/StudentService.java#L96-L119)
+Source: [backend/src/main/java/edu/campus/StudentService.java, lines 96-119](https://github.com/harry-busy/java-project/blob/6be20512ba44785cc94bd1fb4bdcb8c9093bd8e2/backend/src/main/java/edu/campus/StudentService.java#L96-L119)
 
 ```java
   public synchronized Map<String, Object> saveStudent(String id, Map<String, Object> input)
@@ -394,7 +394,7 @@ Source: [backend/src/main/java/edu/campus/StudentService.java, lines 96-119](htt
 
 ### Domain failure recovery in the console
 
-Source: [backend/src/main/java/edu/campus/ConsoleApp.java, lines 151-155](https://github.com/harry-busy/java-project/blob/270080fe8558bf2ae47bec2734c304a4ead34c46/backend/src/main/java/edu/campus/ConsoleApp.java#L151-L155)
+Source: [backend/src/main/java/edu/campus/ConsoleApp.java, lines 151-155](https://github.com/harry-busy/java-project/blob/6be20512ba44785cc94bd1fb4bdcb8c9093bd8e2/backend/src/main/java/edu/campus/ConsoleApp.java#L151-L155)
 
 ```java
         } catch (RegistrationException e) {
@@ -415,7 +415,7 @@ FileRepository uses try-with-resources for FileChannel/FileLock and an inner fin
 
 ### Catch expected failures; close input in finally
 
-Source: [backend/src/main/java/edu/campus/ConsoleApp.java, lines 151-164](https://github.com/harry-busy/java-project/blob/270080fe8558bf2ae47bec2734c304a4ead34c46/backend/src/main/java/edu/campus/ConsoleApp.java#L151-L164)
+Source: [backend/src/main/java/edu/campus/ConsoleApp.java, lines 151-164](https://github.com/harry-busy/java-project/blob/6be20512ba44785cc94bd1fb4bdcb8c9093bd8e2/backend/src/main/java/edu/campus/ConsoleApp.java#L151-L164)
 
 ```java
         } catch (RegistrationException e) {
@@ -436,7 +436,7 @@ Source: [backend/src/main/java/edu/campus/ConsoleApp.java, lines 151-164](https:
 
 ### HTTP boundary translates failures and always closes the exchange
 
-Source: [backend/src/main/java/edu/campus/ApiServer.java, lines 109-136](https://github.com/harry-busy/java-project/blob/270080fe8558bf2ae47bec2734c304a4ead34c46/backend/src/main/java/edu/campus/ApiServer.java#L109-L136)
+Source: [backend/src/main/java/edu/campus/ApiServer.java, lines 109-136](https://github.com/harry-busy/java-project/blob/6be20512ba44785cc94bd1fb4bdcb8c9093bd8e2/backend/src/main/java/edu/campus/ApiServer.java#L109-L136)
 
 ```java
   }
@@ -471,7 +471,7 @@ Source: [backend/src/main/java/edu/campus/ApiServer.java, lines 109-136](https:/
 
 ### Resource safety and temporary-file cleanup
 
-Source: [backend/src/main/java/edu/campus/FileRepository.java, lines 32-56](https://github.com/harry-busy/java-project/blob/270080fe8558bf2ae47bec2734c304a4ead34c46/backend/src/main/java/edu/campus/FileRepository.java#L32-L56)
+Source: [backend/src/main/java/edu/campus/FileRepository.java, lines 32-56](https://github.com/harry-busy/java-project/blob/6be20512ba44785cc94bd1fb4bdcb8c9093bd8e2/backend/src/main/java/edu/campus/FileRepository.java#L32-L56)
 
 ```java
   public synchronized void save(State next, long expected)
@@ -514,7 +514,7 @@ An instance monitor coordinates one service object inside one JVM. It does not l
 
 ### Actual atomic check-and-commit operation
 
-Source: [backend/src/main/java/edu/campus/StudentService.java, lines 188-211](https://github.com/harry-busy/java-project/blob/270080fe8558bf2ae47bec2734c304a4ead34c46/backend/src/main/java/edu/campus/StudentService.java#L188-L211)
+Source: [backend/src/main/java/edu/campus/StudentService.java, lines 188-211](https://github.com/harry-busy/java-project/blob/6be20512ba44785cc94bd1fb4bdcb8c9093bd8e2/backend/src/main/java/edu/campus/StudentService.java#L188-L211)
 
 ```java
   public synchronized Map<String, Object> enroll(String studentId, String courseId)
@@ -548,23 +548,21 @@ Source: [backend/src/main/java/edu/campus/StudentService.java, lines 188-211](ht
 <a id="unit4-laboratory"></a>
 ## Unit 4 - Actual HTTP concurrency laboratory
 
-POST /api/demo/concurrency accepts bounded capacity and contender counts only in demo mode; live mode returns 403. The laboratory creates a temporary directory and a separate StudentService/FileRepository, creates synthetic students and one capacity-limited course, then submits genuine Java worker tasks.
+POST /api/demo/concurrency accepts bounded capacity and contender counts. Demo mode uses synthetic records; live mode requires a verified allowlisted administrator (missing session 401, nonadministrator 403). The laboratory creates a temporary directory and a separate StudentService/FileRepository, creates synthetic students and one capacity-limited course, then submits genuine Java worker tasks.
 
 CountDownLatch holds the workers until start.countDown(). Every worker calls the same isolated.enroll method. The response records the real thread name, success/rejection, domain message and measured duration; these are not staged frontend results. Futures collect task results, and the invariant checks committed registrations against the count of successes.
 
 The finally block shuts down workers and deletes only the temporary laboratory directory. Main student/course records are not used. The complete setup and result aggregation are included in the ApiServer appendix listing.
 
-### Demo-only endpoint and validated request boundary
+### Administrator authorization and validated request boundary
 
-Source: [backend/src/main/java/edu/campus/ApiServer.java, lines 176-190](https://github.com/harry-busy/java-project/blob/270080fe8558bf2ae47bec2734c304a4ead34c46/backend/src/main/java/edu/campus/ApiServer.java#L176-L190)
+Source: [backend/src/main/java/edu/campus/ApiServer.java, lines 176-188](https://github.com/harry-busy/java-project/blob/6be20512ba44785cc94bd1fb4bdcb8c9093bd8e2/backend/src/main/java/edu/campus/ApiServer.java#L176-L188)
 
 ```java
   private void api(HttpExchange x, String path) throws Exception {
     String method = x.getRequestMethod();
     if (method.equals("POST") && path.equals("/api/demo/concurrency")) {
-      if (live)
-        throw new RegistrationException(
-            "The concurrency laboratory is available only in synthetic demo mode", 403);
+      if (live) authorize(x);
       Map<String, Object> input = body(x);
       if (!input.keySet().equals(Set.of("capacity", "contenders")))
         throw new RegistrationException("Provide capacity and contenders only");
@@ -578,7 +576,7 @@ Source: [backend/src/main/java/edu/campus/ApiServer.java, lines 176-190](https:/
 
 ### Isolated temporary repository and worker pool
 
-Source: [backend/src/main/java/edu/campus/ApiServer.java, lines 378-386](https://github.com/harry-busy/java-project/blob/270080fe8558bf2ae47bec2734c304a4ead34c46/backend/src/main/java/edu/campus/ApiServer.java#L378-L386)
+Source: [backend/src/main/java/edu/campus/ApiServer.java, lines 376-383](https://github.com/harry-busy/java-project/blob/6be20512ba44785cc94bd1fb4bdcb8c9093bd8e2/backend/src/main/java/edu/campus/ApiServer.java#L376-L383)
 
 ```java
   private static Map<String, Object> concurrencyDemo(int capacity, int contenders)
@@ -589,12 +587,11 @@ Source: [backend/src/main/java/edu/campus/ApiServer.java, lines 378-386](https:/
       StudentService isolated =
           new StudentService(new FileRepository(directory.resolve("lab.json")));
       List<String> students = new ArrayList<>();
-      for (int i = 1; i <= contenders; i++) {
 ```
 
 ### Latch, real worker calls, measured events and invariant
 
-Source: [backend/src/main/java/edu/campus/ApiServer.java, lines 418-457](https://github.com/harry-busy/java-project/blob/270080fe8558bf2ae47bec2734c304a4ead34c46/backend/src/main/java/edu/campus/ApiServer.java#L418-L457)
+Source: [backend/src/main/java/edu/campus/ApiServer.java, lines 416-455](https://github.com/harry-busy/java-project/blob/6be20512ba44785cc94bd1fb4bdcb8c9093bd8e2/backend/src/main/java/edu/campus/ApiServer.java#L416-L455)
 
 ```java
       CountDownLatch start = new CountDownLatch(1);
@@ -641,7 +638,7 @@ Source: [backend/src/main/java/edu/campus/ApiServer.java, lines 418-457](https:/
 
 ### Worker shutdown and isolated file cleanup
 
-Source: [backend/src/main/java/edu/campus/ApiServer.java, lines 469-477](https://github.com/harry-busy/java-project/blob/270080fe8558bf2ae47bec2734c304a4ead34c46/backend/src/main/java/edu/campus/ApiServer.java#L469-L477)
+Source: [backend/src/main/java/edu/campus/ApiServer.java, lines 467-475](https://github.com/harry-busy/java-project/blob/6be20512ba44785cc94bd1fb4bdcb8c9093bd8e2/backend/src/main/java/edu/campus/ApiServer.java#L467-L475)
 
 ```java
     } finally {
@@ -662,13 +659,13 @@ Source: [backend/src/main/java/edu/campus/ApiServer.java, lines 469-477](https:/
 
 DomainTest launches two tasks for one last seat and asserts one success, one conflict and no overselling. HttpTest calls the real laboratory endpoint with capacity 1 and five contenders, checks one success/four rejections and verifies the main student records are unchanged.
 
-Verification evidence for this snapshot: 72 local backend checks passed - 38 domain/persistence/JSON/concurrency, 26 HTTP integration and 8 authorization checks against a mock identity provider. These are assertions and integration checks, not a claim of 72 separate test classes.
+Verification evidence for this snapshot: 93 local backend checks passed - 56 domain/persistence/JSON/JDBC/concurrency, 26 HTTP integration and 11 authorization checks against a mock identity provider. These are assertions and integration checks, not a claim of 93 separate test classes.
 
-Published Java demo: https://course26-ruddy.vercel.app. Its health endpoint verified Java 21.0.13.1. The published /demo ran five contenders for one seat and returned one success and four rejections. Real Supabase schema/JDBC/admin-provider verification remains pending; mock authorization checks do not certify a real Supabase project.
+Published Java demo: https://course26-ruddy.vercel.app. Its health endpoint verified Java 21.0.13.1. The published /demo ran five contenders for one seat and returned one success and four rejections. A real local Supabase preflight verified TLS, the database password, schema and RLS checks; JDBC write/read verified six courses and zero student records. Production health confirms mode live, PostgreSQL persistence and Java 21.0.13.1; the catalogue returns six Supabase courses. Unauthenticated student, enrollment and laboratory requests return 401. The user confirmed administrator sign-in opens the live workspace. Mock authorization checks are identified separately.
 
 ### Two real threads and a last-seat invariant
 
-Source: [backend/src/test/java/edu/campus/DomainTest.java, lines 81-108](https://github.com/harry-busy/java-project/blob/270080fe8558bf2ae47bec2734c304a4ead34c46/backend/src/test/java/edu/campus/DomainTest.java#L81-L108)
+Source: [backend/src/test/java/edu/campus/DomainTest.java, lines 81-108](https://github.com/harry-busy/java-project/blob/6be20512ba44785cc94bd1fb4bdcb8c9093bd8e2/backend/src/test/java/edu/campus/DomainTest.java#L81-L108)
 
 ```java
       CountDownLatch start = new CountDownLatch(1);
@@ -703,7 +700,7 @@ Source: [backend/src/test/java/edu/campus/DomainTest.java, lines 81-108](https:/
 
 ### HTTP endpoint, actual result counts and isolation checks
 
-Source: [backend/src/test/java/edu/campus/HttpTest.java, lines 162-186](https://github.com/harry-busy/java-project/blob/270080fe8558bf2ae47bec2734c304a4ead34c46/backend/src/test/java/edu/campus/HttpTest.java#L162-L186)
+Source: [backend/src/test/java/edu/campus/HttpTest.java, lines 162-186](https://github.com/harry-busy/java-project/blob/6be20512ba44785cc94bd1fb4bdcb8c9093bd8e2/backend/src/test/java/edu/campus/HttpTest.java#L162-L186)
 
 ```java
       String studentsBefore = request(base, "/api/students", "GET", null).body();
@@ -733,7 +730,7 @@ Source: [backend/src/test/java/edu/campus/HttpTest.java, lines 162-186](https://
       System.out.println("PASS: " + checks + " HTTP integration checks.");
 ```
 
-**Viva note:** What is proved? At most capacity registrations commit in the exercised scenarios; duplicate and storage rules also pass their checks. What is not proved? Every possible schedule, production throughput, or a remote Supabase connection that has not yet been configured and verified.
+**Viva note:** What is proved? At most capacity registrations commit in the exercised scenarios; duplicate and storage rules also pass their checks. What is not proved? Every possible schedule, production throughput, or institution-specific workflow approvals outside this mini-project.
 
 <a id="unit5-optional"></a>
 ## Unit 5 - Optional status and viva checklist
@@ -742,11 +739,11 @@ The supplied assignment labels Unit 5 optional (not mandatory) and does not spec
 
 For the viva, open the same source snapshot used here. Point to the two Student constructors and overloaded service methods; trace Person -> Student -> ScholarshipStudent; explain Reportable and the console summary() call; show the checked RegistrationException; explain catch versus finally; and run /demo while describing synchronized, CountDownLatch and the repository boundary.
 
-Keep the limits clear: demo mode uses synthetic file-backed records; the PostgreSQL repository is implemented but real Supabase setup is pending. The web interface supplements the independently runnable Java console. The six-page project report and the slide deck are separate deliverables; this code guide is the source evidence companion.
+Keep the limits clear: demo mode uses synthetic file-backed records; the PostgreSQL repository has passed a real local Supabase connection and six-course write/read preflight; production health now confirms live PostgreSQL; the user confirmed administrator sign-in opens the live workspace. The web interface supplements the independently runnable Java console. The six-page project report and the slide deck are separate deliverables; this code guide is the source evidence companion.
 
 ### Optional modern Java implementation detail: a record class
 
-Source: [backend/src/main/java/edu/campus/Course.java, lines 5-20](https://github.com/harry-busy/java-project/blob/270080fe8558bf2ae47bec2734c304a4ead34c46/backend/src/main/java/edu/campus/Course.java#L5-L20)
+Source: [backend/src/main/java/edu/campus/Course.java, lines 5-20](https://github.com/harry-busy/java-project/blob/6be20512ba44785cc94bd1fb4bdcb8c9093bd8e2/backend/src/main/java/edu/campus/Course.java#L5-L20)
 
 ```java
 public record Course(
@@ -776,7 +773,7 @@ These full listings include all 15 main Java files and the three backend check p
 
 ### backend/src/main/java/edu/campus/ApiServer.java
 
-Snapshot `270080f` - lines 1-478 - normalized-text SHA-256 `86db18c656566cecc0e78163609b17510bab26c10cc552e8f5a4cbbd60d4ca3a`.
+Snapshot `6be2051` - lines 1-476 - normalized-text SHA-256 `95e5090a9997036dc1faf9a3c9d56db73eea0702f1fbf90a8d81a76d2a577832`.
 
 ```java
 package edu.campus;
@@ -957,9 +954,7 @@ public final class ApiServer {
   private void api(HttpExchange x, String path) throws Exception {
     String method = x.getRequestMethod();
     if (method.equals("POST") && path.equals("/api/demo/concurrency")) {
-      if (live)
-        throw new RegistrationException(
-            "The concurrency laboratory is available only in synthetic demo mode", 403);
+      if (live) authorize(x);
       Map<String, Object> input = body(x);
       if (!input.keySet().equals(Set.of("capacity", "contenders")))
         throw new RegistrationException("Provide capacity and contenders only");
@@ -1261,7 +1256,7 @@ public final class ApiServer {
 
 ### backend/src/main/java/edu/campus/ConsoleApp.java
 
-Snapshot `270080f` - lines 1-164 - normalized-text SHA-256 `4979e58fb93dd465e890e0237473dd4e66c8c0045c78691980cb97447f423fac`.
+Snapshot `6be2051` - lines 1-164 - normalized-text SHA-256 `4979e58fb93dd465e890e0237473dd4e66c8c0045c78691980cb97447f423fac`.
 
 ```java
 package edu.campus;
@@ -1432,7 +1427,7 @@ public final class ConsoleApp {
 
 ### backend/src/main/java/edu/campus/Course.java
 
-Snapshot `270080f` - lines 1-60 - normalized-text SHA-256 `a1a2121e0cd2ad11c9d4ddcb3c3b334556973fbff43583d3a25261cdfaeed54a`.
+Snapshot `6be2051` - lines 1-60 - normalized-text SHA-256 `a1a2121e0cd2ad11c9d4ddcb3c3b334556973fbff43583d3a25261cdfaeed54a`.
 
 ```java
 package edu.campus;
@@ -1499,7 +1494,7 @@ public record Course(
 
 ### backend/src/main/java/edu/campus/Enrollment.java
 
-Snapshot `270080f` - lines 1-37 - normalized-text SHA-256 `88fc342f8d6544da27376eded9f38c35d8852e2a76dca57b2ef2c8e9d1eae005`.
+Snapshot `6be2051` - lines 1-37 - normalized-text SHA-256 `88fc342f8d6544da27376eded9f38c35d8852e2a76dca57b2ef2c8e9d1eae005`.
 
 ```java
 package edu.campus;
@@ -1543,7 +1538,7 @@ public record Enrollment(
 
 ### backend/src/main/java/edu/campus/FileRepository.java
 
-Snapshot `270080f` - lines 1-56 - normalized-text SHA-256 `fffd11b70d9eac5641968ca305e2c2d2f790be64bd14dd08c49102142f0321b7`.
+Snapshot `6be2051` - lines 1-56 - normalized-text SHA-256 `fffd11b70d9eac5641968ca305e2c2d2f790be64bd14dd08c49102142f0321b7`.
 
 ```java
 package edu.campus;
@@ -1606,7 +1601,7 @@ public final class FileRepository implements Repository {
 
 ### backend/src/main/java/edu/campus/JdbcRepository.java
 
-Snapshot `270080f` - lines 1-277 - normalized-text SHA-256 `62936dd8e732cd2ccd0728722beb111a7d93334f46b758566a3461b2edb365b9`.
+Snapshot `6be2051` - lines 1-351 - normalized-text SHA-256 `65751da868c068a812305c086daf026e3db09d6bbddd9fda7ef0ff5d566b2fbe`.
 
 ```java
 package edu.campus;
@@ -1614,50 +1609,124 @@ package edu.campus;
 import java.io.*;
 import java.net.*;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.*;
 import java.sql.*;
 import java.util.*;
 
 /** PostgreSQL snapshots serialized by one revision row, including across different JVMs. */
 public final class JdbcRepository implements Repository {
   private final String url, user, password;
+  private final String rootCertificate;
   private volatile boolean configurationVerified;
 
   public JdbcRepository(String raw, String user, String password) {
-    String resolvedUrl = raw, resolvedUser = user, resolvedPassword = password;
-    if (!raw.startsWith("jdbc:")) {
-      URI uri = URI.create(raw);
-      if (!Set.of("postgres", "postgresql").contains(uri.getScheme()))
-        throw new IllegalArgumentException("DATABASE_URL must use PostgreSQL");
-      String host = uri.getHost();
-      if (host == null) throw new IllegalArgumentException("Invalid database host");
-      if (host.contains(":")) host = "[" + host + "]";
-      resolvedUrl =
-          "jdbc:postgresql://"
-              + host
-              + (uri.getPort() > 0 ? ":" + uri.getPort() : "")
-              + uri.getRawPath()
-              + (uri.getRawQuery() == null ? "" : "?" + uri.getRawQuery());
-      if (uri.getRawUserInfo() != null) {
-        String[] parts = uri.getRawUserInfo().split(":", 2);
-        resolvedUser = URLDecoder.decode(parts[0], StandardCharsets.UTF_8);
-        if (parts.length == 2)
-          resolvedPassword = URLDecoder.decode(parts[1], StandardCharsets.UTF_8);
-      }
-    }
-    if (!resolvedUrl.startsWith("jdbc:postgresql:"))
-      throw new IllegalArgumentException("DATABASE_URL must use PostgreSQL");
-    this.url = resolvedUrl;
-    this.user = resolvedUser;
-    this.password = resolvedPassword;
+    this(raw, user, password, System.getenv("DATABASE_SSL_ROOT_CERT"));
   }
 
-  private Connection connection() throws SQLException {
+  public JdbcRepository(String raw, String user, String password, String rootCertificate) {
+    if (raw == null || raw.isBlank())
+      throw new IllegalArgumentException("DATABASE_URL is required");
+    URI uri;
+    try {
+      uri = URI.create(raw.startsWith("jdbc:") ? raw.substring(5) : raw);
+    } catch (IllegalArgumentException invalid) {
+      // Do not include a possibly credential-bearing URL in the error or its cause.
+      throw new IllegalArgumentException(
+          "Invalid PostgreSQL URL; keep credentials in separate environment variables");
+    }
+    if (uri.getScheme() == null || !Set.of("postgres", "postgresql").contains(uri.getScheme()))
+      throw new IllegalArgumentException("DATABASE_URL must use PostgreSQL");
+    String host = uri.getHost();
+    if (host == null || uri.getFragment() != null)
+      throw new IllegalArgumentException(
+          "Invalid PostgreSQL endpoint; percent-encode URL characters or use separate credentials");
+    if (host.contains(":") && !host.startsWith("[")) host = "[" + host + "]";
+    String urlUser = null, urlPassword = null;
+    if (uri.getRawUserInfo() != null) {
+      String[] credentials = uri.getRawUserInfo().split(":", 2);
+      // A literal + is part of URI userinfo, whereas query parameters use form decoding.
+      urlUser = decode(credentials[0].replace("+", "%2B"));
+      if (credentials.length == 2) urlPassword = decode(credentials[1].replace("+", "%2B"));
+    }
+    List<String> parameters = new ArrayList<>();
+    if (uri.getRawQuery() != null) {
+      for (String parameter : uri.getRawQuery().split("&")) {
+        if (parameter.isEmpty()) continue;
+        String[] parts = parameter.split("=", 2);
+        String key = decode(parts[0]).toLowerCase(Locale.ROOT);
+        String value = parts.length == 2 ? decode(parts[1]) : "";
+        if (key.equals("user")) urlUser = value;
+        else if (key.equals("password")) urlPassword = value;
+        else if (!Set.of("ssl", "sslmode", "sslfactory", "sslhostnameverifier", "sslrootcert")
+            .contains(key)) parameters.add(parameter);
+      }
+    }
+    // pgJDBC gives URL parameters priority over Properties, so remove URL credentials
+    // and TLS overrides before supplying the explicitly configured server properties.
+    this.url =
+        "jdbc:postgresql://"
+            + host
+            + (uri.getPort() > 0 ? ":" + uri.getPort() : "")
+            + (uri.getRawPath().isEmpty() ? "/postgres" : uri.getRawPath())
+            + (parameters.isEmpty() ? "" : "?" + String.join("&", parameters));
+    this.user = user != null && !user.isBlank() ? user.strip() : urlUser;
+    this.password = password != null && !password.isBlank() ? password : urlPassword;
+    if (placeholder(this.user) || placeholder(this.password))
+      throw new IllegalArgumentException(
+          "Replace database credential placeholders or set DATABASE_USER and DATABASE_PASSWORD");
+    if (rootCertificate == null || rootCertificate.isBlank()) {
+      this.rootCertificate = null;
+    } else {
+      Path certificate;
+      try {
+        certificate = Path.of(rootCertificate).toAbsolutePath().normalize();
+      } catch (InvalidPathException invalid) {
+        throw new IllegalArgumentException(
+            "DATABASE_SSL_ROOT_CERT must name a readable CA certificate file");
+      }
+      if (!Files.isRegularFile(certificate) || !Files.isReadable(certificate))
+        throw new IllegalArgumentException(
+            "DATABASE_SSL_ROOT_CERT must name a readable CA certificate file");
+      this.rootCertificate = certificate.toString();
+    }
+  }
+
+  private static String decode(String value) {
+    try {
+      return URLDecoder.decode(value, StandardCharsets.UTF_8);
+    } catch (IllegalArgumentException invalid) {
+      throw new IllegalArgumentException(
+          "Invalid percent encoding in PostgreSQL connection parameters");
+    }
+  }
+
+  private static boolean placeholder(String value) {
+    return value != null
+        && (value.toUpperCase(Locale.ROOT).contains("[YOUR-")
+            || value.toUpperCase(Locale.ROOT).contains("[PROJECT-REF]"));
+  }
+
+  String connectionUrl() {
+    return url;
+  }
+
+  Properties connectionProperties() {
     Properties p = new Properties();
     if (user != null && !user.isBlank()) p.setProperty("user", user);
     if (password != null && !password.isBlank()) p.setProperty("password", password);
     p.setProperty("sslmode", "verify-full");
-    p.setProperty("sslfactory", "org.postgresql.ssl.DefaultJavaSSLFactory");
-    Connection connection = DriverManager.getConnection(url, p);
+    if (rootCertificate == null) {
+      p.setProperty("sslfactory", "org.postgresql.ssl.DefaultJavaSSLFactory");
+    } else {
+      // Trust is scoped to this database connection; no global Java/OS store is changed.
+      p.setProperty("sslfactory", "org.postgresql.ssl.LibPQFactory");
+      p.setProperty("sslrootcert", rootCertificate);
+    }
+    return p;
+  }
+
+  private Connection connection() throws SQLException {
+    Connection connection = DriverManager.getConnection(url, connectionProperties());
     try {
       verifyConfiguration(connection);
       return connection;
@@ -1890,7 +1959,7 @@ WHERE n.nspname='public' AND c.relkind='r'
 
 ### backend/src/main/java/edu/campus/Json.java
 
-Snapshot `270080f` - lines 1-197 - normalized-text SHA-256 `33dbcc06f75caace9ec0cf171fa3282bbea2152cb7b48f520cb71f340918f501`.
+Snapshot `6be2051` - lines 1-197 - normalized-text SHA-256 `33dbcc06f75caace9ec0cf171fa3282bbea2152cb7b48f520cb71f340918f501`.
 
 ```java
 package edu.campus;
@@ -2094,7 +2163,7 @@ public final class Json {
 
 ### backend/src/main/java/edu/campus/Person.java
 
-Snapshot `270080f` - lines 1-30 - normalized-text SHA-256 `ce17c8d006ddf385f5cd489d7ba771fcf81157896b2e2c04eda5bb69d760dad3`.
+Snapshot `6be2051` - lines 1-30 - normalized-text SHA-256 `ce17c8d006ddf385f5cd489d7ba771fcf81157896b2e2c04eda5bb69d760dad3`.
 
 ```java
 package edu.campus;
@@ -2131,7 +2200,7 @@ public abstract class Person implements Reportable {
 
 ### backend/src/main/java/edu/campus/RegistrationException.java
 
-Snapshot `270080f` - lines 1-19 - normalized-text SHA-256 `f35d83383128049191fdff7ad22e64f00d8de9a629c9efc66fe82868b8d2861d`.
+Snapshot `6be2051` - lines 1-19 - normalized-text SHA-256 `f35d83383128049191fdff7ad22e64f00d8de9a629c9efc66fe82868b8d2861d`.
 
 ```java
 package edu.campus;
@@ -2157,7 +2226,7 @@ public final class RegistrationException extends Exception {
 
 ### backend/src/main/java/edu/campus/Reportable.java
 
-Snapshot `270080f` - lines 1-5 - normalized-text SHA-256 `fef0952895d51d91aa80ed55c3e6c0845462788d23769dffe2e5389c6b5eaebd`.
+Snapshot `6be2051` - lines 1-5 - normalized-text SHA-256 `fef0952895d51d91aa80ed55c3e6c0845462788d23769dffe2e5389c6b5eaebd`.
 
 ```java
 package edu.campus;
@@ -2169,7 +2238,7 @@ public interface Reportable {
 
 ### backend/src/main/java/edu/campus/Repository.java
 
-Snapshot `270080f` - lines 1-9 - normalized-text SHA-256 `789008da5b308492d043d66fd958a7b1df917da6d41ab3a541ac9ee2984c822a`.
+Snapshot `6be2051` - lines 1-9 - normalized-text SHA-256 `789008da5b308492d043d66fd958a7b1df917da6d41ab3a541ac9ee2984c822a`.
 
 ```java
 package edu.campus;
@@ -2185,7 +2254,7 @@ public interface Repository {
 
 ### backend/src/main/java/edu/campus/ScholarshipStudent.java
 
-Snapshot `270080f` - lines 1-18 - normalized-text SHA-256 `4b699f1c7f7ca17581f8e8d552d5a7a0b0b6bd87601d2aa4117646e14b8c7e39`.
+Snapshot `6be2051` - lines 1-18 - normalized-text SHA-256 `4b699f1c7f7ca17581f8e8d552d5a7a0b0b6bd87601d2aa4117646e14b8c7e39`.
 
 ```java
 package edu.campus;
@@ -2210,7 +2279,7 @@ public final class ScholarshipStudent extends Student {
 
 ### backend/src/main/java/edu/campus/State.java
 
-Snapshot `270080f` - lines 1-50 - normalized-text SHA-256 `a9c90735c9dbb13056326561d4d70587a319545ee560ef5a07f37a988b194145`.
+Snapshot `6be2051` - lines 1-50 - normalized-text SHA-256 `a9c90735c9dbb13056326561d4d70587a319545ee560ef5a07f37a988b194145`.
 
 ```java
 package edu.campus;
@@ -2267,7 +2336,7 @@ public final class State {
 
 ### backend/src/main/java/edu/campus/Student.java
 
-Snapshot `270080f` - lines 1-68 - normalized-text SHA-256 `71eea59b076fe0a976f9b95ff80530adc987e38fee17990c308c867408045f4a`.
+Snapshot `6be2051` - lines 1-68 - normalized-text SHA-256 `71eea59b076fe0a976f9b95ff80530adc987e38fee17990c308c867408045f4a`.
 
 ```java
 package edu.campus;
@@ -2342,7 +2411,7 @@ public class Student extends Person {
 
 ### backend/src/main/java/edu/campus/StudentService.java
 
-Snapshot `270080f` - lines 1-364 - normalized-text SHA-256 `5215d55bc348f77fac0fc4a3f96152488e9470186a20f0830596a3dbaf6c5049`.
+Snapshot `6be2051` - lines 1-364 - normalized-text SHA-256 `5215d55bc348f77fac0fc4a3f96152488e9470186a20f0830596a3dbaf6c5049`.
 
 ```java
 package edu.campus;
@@ -2713,7 +2782,7 @@ public final class StudentService {
 
 ### backend/src/test/java/edu/campus/DomainTest.java
 
-Snapshot `270080f` - lines 1-208 - normalized-text SHA-256 `6bc2501939701027be5841ea29e63ceeafa49b2c00d573b3f4525b754b0c03e9`.
+Snapshot `6be2051` - lines 1-346 - normalized-text SHA-256 `766ef3de2bb6ae36ccc3750d1e643016b02b7e17261fef108b9a4352c1383854`.
 
 ```java
 package edu.campus;
@@ -2872,6 +2941,7 @@ public final class DomainTest {
       new JdbcRepository("postgresql://user:password@localhost:5432/postgres", "", "");
       new JdbcRepository("jdbc:postgresql://localhost:5432/postgres", "user", "password");
       checks += 2;
+      jdbcConfigurationChecks();
       try {
         new JdbcRepository("https://wrong.example", "", "");
         throw new AssertionError("Accepted non-PostgreSQL URL");
@@ -2916,11 +2986,148 @@ public final class DomainTest {
         check(Files.readString(corrupt).equals("broken"), "Corrupt storage is preserved");
       }
       System.out.println(
-          "PASS: " + checks + " domain, persistence, JSON and synchronized concurrency checks.");
+          "PASS: "
+              + checks
+              + " domain, persistence, JSON, JDBC configuration and synchronized concurrency"
+              + " checks.");
     } finally {
       try (var paths = Files.walk(dir)) {
         for (Path p : paths.sorted(Comparator.reverseOrder()).toList()) Files.deleteIfExists(p);
       }
+    }
+  }
+
+  /** Offline assertions: no network connection and no real credentials are used. */
+  private static void jdbcConfigurationChecks() throws Exception {
+    String endpoint = "jdbc:postgresql://pooler.example.com:5432/postgres";
+    JdbcRepository query =
+        new JdbcRepository(endpoint + "?user=postgres.projectref&password=url-fixture", "", "");
+    check(
+        query.connectionUrl().equals(endpoint)
+            && query.connectionProperties().getProperty("user").equals("postgres.projectref")
+            && query.connectionProperties().getProperty("password").equals("url-fixture"),
+        "Session-pooler URL credentials are extracted and removed from URL");
+    JdbcRepository overridden =
+        new JdbcRepository(
+            endpoint + "?user=wrong-role&password=[YOUR-PASSWORD]",
+            "postgres.projectref",
+            "env-fixture");
+    check(
+        overridden.connectionProperties().getProperty("user").equals("postgres.projectref")
+            && overridden.connectionProperties().getProperty("password").equals("env-fixture"),
+        "Explicit environment credentials override copied query placeholders");
+    JdbcRepository uri =
+        new JdbcRepository(
+            "postgresql://url-role:url-fixture@pooler.example.com:5432/postgres",
+            "postgres.projectref",
+            "env-fixture");
+    check(
+        uri.connectionProperties().getProperty("user").equals("postgres.projectref")
+            && uri.connectionProperties().getProperty("password").equals("env-fixture"),
+        "Explicit credentials also override URI userinfo");
+    JdbcRepository encoded =
+        new JdbcRepository(
+            endpoint + "?user=postgres.projectref&password=fixture%2B%26%20value", "", "");
+    check(
+        encoded.connectionProperties().getProperty("password").equals("fixture+& value"),
+        "URL credentials are percent-decoded exactly once");
+    JdbcRepository plus =
+        new JdbcRepository(
+            "postgres://postgres.projectref:fixture+plus@pooler.example.com:5432/postgres", "", "");
+    check(
+        plus.connectionProperties().getProperty("password").equals("fixture+plus"),
+        "Literal plus in URI userinfo remains a plus");
+    JdbcRepository options =
+        new JdbcRepository(
+            endpoint
+                + "?user=postgres.projectref&password=fixture&connectTimeout=7&ApplicationName=Course%2026",
+            "",
+            "");
+    check(
+        options.connectionUrl().equals(endpoint + "?connectTimeout=7&ApplicationName=Course%2026"),
+        "Noncredential connection parameters retain their encoding");
+    JdbcRepository tls =
+        new JdbcRepository(
+            endpoint
+                + "?sslmode=require&ssl=false&sslfactory=NonValidatingFactory&sslhostnameverifier=NoCheck",
+            "postgres.projectref",
+            "fixture",
+            null);
+    check(
+        tls.connectionUrl().equals(endpoint),
+        "URL parameters cannot override verified TLS settings");
+    check(
+        tls.connectionProperties().getProperty("sslmode").equals("verify-full"),
+        "Certificate and hostname verification remain required");
+    check(
+        tls.connectionProperties()
+            .getProperty("sslfactory")
+            .equals("org.postgresql.ssl.DefaultJavaSSLFactory"),
+        "TLS uses the Java trust store");
+    JdbcRepository rawPassword =
+        new JdbcRepository(endpoint, "postgres.projectref", " fixture +&=# ");
+    check(
+        rawPassword.connectionProperties().getProperty("password").equals(" fixture +&=# "),
+        "Separate environment passwords are not trimmed or URL-decoded");
+    try {
+      new JdbcRepository(endpoint + "?user=postgres.projectref&password=[YOUR-PASSWORD]", "", "");
+      throw new AssertionError("Unreplaced password placeholder accepted");
+    } catch (IllegalArgumentException expected) {
+      check(
+          expected.getMessage().contains("placeholders"),
+          "Unreplaced credentials fail before connecting");
+    }
+    try {
+      new JdbcRepository(endpoint + "?password=private-fixture%", "", "");
+      throw new AssertionError("Malformed URL accepted");
+    } catch (IllegalArgumentException expected) {
+      check(
+          !expected.getMessage().contains("private-fixture") && expected.getCause() == null,
+          "Invalid URL errors do not expose URL credentials");
+    }
+    JdbcRepository ipv6 =
+        new JdbcRepository("jdbc:postgresql://[::1]:5432/postgres", "test", "fixture");
+    check(
+        ipv6.connectionUrl().equals("jdbc:postgresql://[::1]:5432/postgres"),
+        "IPv6 endpoints keep exactly one bracket pair");
+    try {
+      new JdbcRepository("not-a-postgresql-url", "", "");
+      throw new AssertionError("Missing URL scheme accepted");
+    } catch (IllegalArgumentException expected) {
+      check(true, "Missing URL scheme reports a configuration error");
+    }
+    Path rootCertificate = Path.of("database/supabase-ca.crt").toAbsolutePath().normalize();
+    check(Files.isRegularFile(rootCertificate), "The project CA certificate is present");
+    JdbcRepository scoped =
+        new JdbcRepository(
+            endpoint + "?sslmode=require&sslrootcert=untrusted-query-file.crt",
+            "postgres.projectref",
+            "fixture",
+            rootCertificate.toString());
+    check(
+        scoped.connectionUrl().equals(endpoint)
+            && scoped
+                .connectionProperties()
+                .getProperty("sslrootcert")
+                .equals(rootCertificate.toString()),
+        "Explicit root certificate cannot be overridden by URL parameters");
+    check(
+        scoped.connectionProperties().getProperty("sslmode").equals("verify-full")
+            && scoped
+                .connectionProperties()
+                .getProperty("sslfactory")
+                .equals("org.postgresql.ssl.LibPQFactory"),
+        "Scoped CA configuration retains certificate and hostname verification");
+    try {
+      new JdbcRepository(
+          endpoint,
+          "postgres.projectref",
+          "fixture",
+          rootCertificate.resolveSibling("missing-course26-ca.crt").toString());
+      throw new AssertionError("Missing explicit CA file accepted");
+    } catch (IllegalArgumentException expected) {
+      check(
+          expected.getMessage().contains("readable CA"), "Missing CA file fails before connecting");
     }
   }
 }
@@ -2928,7 +3135,7 @@ public final class DomainTest {
 
 ### backend/src/test/java/edu/campus/HttpTest.java
 
-Snapshot `270080f` - lines 1-198 - normalized-text SHA-256 `b97fd9b9f5f4686999b0d2530f69b9413bd0153966ff07dd8d4523c2c8ed7382`.
+Snapshot `6be2051` - lines 1-198 - normalized-text SHA-256 `33179de1b71d89b46648ce5cdb29d550150aaa53442ff52a4cf0cc573c37928a`.
 
 ```java
 package edu.campus;
@@ -2994,7 +3201,7 @@ public final class HttpTest {
       pb.environment().put("DATA_FILE", dir.resolve("data.json").toString());
       pb.environment().put("FRONTEND_DIR", frontend.toString());
       pb.environment().remove("DATABASE_URL");
-      pb.redirectOutput(dir.resolve("server.log").toFile());
+      pb.redirectOutput(ProcessBuilder.Redirect.DISCARD);
       pb.redirectErrorStream(true);
       process = pb.start();
       String base = "http://127.0.0.1:" + port;
@@ -3133,7 +3340,7 @@ public final class HttpTest {
 
 ### backend/src/test/java/edu/campus/AuthTest.java
 
-Snapshot `270080f` - lines 1-144 - normalized-text SHA-256 `6f416c3d371483bcd7cff3e9a976bfe96d0f2db2ee827008748a12a788157f07`.
+Snapshot `6be2051` - lines 1-165 - normalized-text SHA-256 `d40118819eae1e1a6b9977c932511331268ac262ebdc5ad538641182c8846271`.
 
 ```java
 package edu.campus;
@@ -3158,6 +3365,20 @@ public final class AuthTest {
     var b = HttpRequest.newBuilder(URI.create(base + path)).timeout(Duration.ofSeconds(5));
     if (token != null) b.header("Authorization", "Bearer " + token);
     return client.send(b.GET().build(), HttpResponse.BodyHandlers.ofString());
+  }
+
+  private static HttpResponse<String> laboratory(HttpClient client, String base, String token)
+      throws Exception {
+    var request =
+        HttpRequest.newBuilder(URI.create(base + "/api/demo/concurrency"))
+            .timeout(Duration.ofSeconds(10))
+            .header("Content-Type", "application/json");
+    if (token != null) request.header("Authorization", "Bearer " + token);
+    return client.send(
+        request
+            .POST(HttpRequest.BodyPublishers.ofString("{\"capacity\":1,\"contenders\":2}"))
+            .build(),
+        HttpResponse.BodyHandlers.ofString());
   }
 
   public static void main(String[] args) throws Exception {
@@ -3223,7 +3444,7 @@ public final class AuthTest {
       pb.environment().put("DATA_FILE", dir.resolve("auth.json").toString());
       pb.environment().put("FRONTEND_DIR", dir.toString());
       pb.redirectErrorStream(true);
-      pb.redirectOutput(dir.resolve("auth.log").toFile());
+      pb.redirectOutput(ProcessBuilder.Redirect.DISCARD);
       process = pb.start();
       HttpClient client = HttpClient.newHttpClient();
       String base = "http://127.0.0.1:" + port;
@@ -3258,16 +3479,23 @@ public final class AuthTest {
           config.body().contains("sb_publishable_test_only")
               && !config.body().contains("allowed-uuid"),
           "Public config excludes admin allowlist");
-      var deniedLab =
-          client.send(
-              HttpRequest.newBuilder(URI.create(base + "/api/demo/concurrency"))
-                  .header("Content-Type", "application/json")
-                  .POST(HttpRequest.BodyPublishers.ofString("{\"capacity\":1,\"contenders\":3}"))
-                  .build(),
-              HttpResponse.BodyHandlers.ofString());
-      check(deniedLab.statusCode() == 403, "Synthetic laboratory is disabled in live mode");
+      check(
+          laboratory(client, base, null).statusCode() == 401,
+          "Live laboratory rejects a missing administrator session");
+      check(
+          laboratory(client, base, "verified-outsider").statusCode() == 403,
+          "Live laboratory rejects a verified nonadministrator");
+      var allowedLab = laboratory(client, base, "verified-admin");
+      check(
+          allowedLab.statusCode() == 200, "Verified administrator may run the isolated laboratory");
+      Object experiment = Json.object(allowedLab.body()).get("data");
+      check(
+          experiment instanceof Map<?, ?> data
+              && ((Number) data.get("successes")).intValue() == 1
+              && ((Number) data.get("rejected")).intValue() == 1,
+          "Authorized live-mode laboratory runs the actual one-seat two-contender experiment");
       System.out.println(
-          "PASS: 8 live-mode authorization checks against a mock identity provider.");
+          "PASS: 11 live-mode authorization checks against a mock identity provider.");
     } finally {
       identity.stop(0);
       if (process != null) {

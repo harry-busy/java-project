@@ -1,297 +1,251 @@
 # Course26 presentation content
 
-The supplied template has been adapted in Canva across all 14 pages. This file backs up the authored wording; it is not the presentation itself.
+Exactly 10 slides have been authored in the user's Canva template. This file records the slide content and prepared results correction; it is not the native presentation. The final results correction is approved, saved and verified.
 
 Template: https://www.canva.com/templates/EAGqwpf_JeA/
 
-Canva edit URL: https://www.canva.com/d/o60QlT8i1MNGZSJ
+Canva design: https://www.canva.com/d/UPyJetYWm4X9YAU
 
-Status: all 14 slides drafted and visually reviewed. The Canva connector requires preview approval before committing the transaction. The copied design exists, but these content changes are not saved permanently until commit succeeds.
+Status: a clean copy is saved as exactly 10 Canva slides. All text is at least 36 px, with editable diagrams and clickable demo links. No viva slide is included. The final 56 + 26 + 11 = 93 results and live PostgreSQL/sign-in wording are approved, saved and read-back verified.
 
 ## Slide 1
 
 Course26
 
-Student and Course Management System
+Course26
 
-Java Programming / 23BS5PCJAP / CSBS
+Student and Course
+Management System
+
+Java Programming
+
+23BS5PCJAP / CSBS
+
+B.M.S. College of Engineering • CSBS
+
+Harshal Gandhi  |  1BM24CB026
+Anuhya G  |  1BM24CB011
+
+Anjali  |  1BM24CB008
+Bhavya Singh  |  1BM24CB018
 
 ## Slide 2
 
-Project menu
-
-01
-
-02
-
 Project overview
 
-Java requirements
+Course26 maintains student identities, courses and enrollment records. Its Java console and browser interface call the same StudentService, so validation, duplicate checks and capacity rules stay consistent.
 
-Course26
-
-03
-
-System architecture
-
-04
-
-Java object model
-
-05
-
-Verified results
-
-06
-
-Constructors and polymorphism
-
-07
-
-Registration safeguards
-
-08
-
-Registration workflow
-
-09
-
-Demonstration steps
-
-10
-
-Console and API
+Staff can register or withdraw a student, record grades and review academic history. The implementation demonstrates constructors, inheritance, interfaces, exceptions and synchronized Java tasks, with persistent repositories behind the shared service.
 
 ## Slide 3
 
-Project overview
+Course26
 
-Course26 manages student details, course information and registration records. The Java console program and web interface call the same StudentService, so they apply the same validation and capacity rules.
+One service, two ways to use it
 
-This Topic 1 mini-project covers registration, withdrawal, grades and student records. Java owns the business logic. The live website and thread demo run on Vercel. Supabase database configuration remains a separate setup step.
+Interfaces
+
+ConsoleApp and ApiServer
+collect input and display results.
+
+StudentService
+
+Validates records, checks conflicts
+and coordinates persistence.
+
+Repository
+
+FileRepository stores local JSON.
+JdbcRepository uses PostgreSQL.
+
+Both interfaces use the same Java domain objects and business rules. The Repository interface separates those rules from storage, so a local demonstration and a JDBC deployment follow the same registration flow.
 
 ## Slide 4
 
-Java requirements
-
-Unit 1
-
-Unit 2
-
-Units 3 and 4
-
 Course26
 
-More than five classes use constructors, this and static members. Student has overloaded constructors. StudentService overloads saveStudent and saveCourse. MAX_SEMESTER is static.
+Unit 1: constructors and overloading
 
-Person is abstract and implements Reportable. Student extends Person. ScholarshipStudent extends Student and overrides role and summary. Calls through Reportable demonstrate runtime polymorphism.
+public Student(String name, String email,
+               String usn) {
+  this(UUID.randomUUID().toString(), name,
+       email, usn, "Computer Science", 1);
+}
 
-The edu.campus package includes checked RegistrationException. Services throw it and the CLI/API catch it. HTTP exchanges close in finally. Synchronized registration demonstrates Unit 4. Unit 5 is optional.
+saveStudent(Map<String,Object> input)
+saveStudent(String id, Map<String,Object> input)
+
+this(...) delegates to another constructor. The overload without an ID creates a student; the ID overload updates one. Java selects the method from its parameters.
+
+static MAX_SEMESTER belongs to the class.
+
+More than five classes: Person, Student, ScholarshipStudent, Course,
+Enrollment and StudentService each have a defined responsibility.
 
 ## Slide 5
 
-System
-architecture
-
 Course26
 
-Web and console
+Unit 2: inheritance and polymorphism
 
-Shared Java service
+Person  (abstract)
 
-ApiServer serves the browser and JSON routes. ConsoleApp runs independently for the required console demonstration. Both call the same Java business service.
+implements Reportable
 
-StudentService validates input, checks duplicate enrollment and capacity, preserves withdrawal history and assembles student records.
+Student extends Person
 
-Storage boundary
+Stores USN, department and semester
 
-Repository separates logic from storage. FileRepository persists synthetic demo data. JdbcRepository implements PostgreSQL transactions and revision checks for the planned Supabase connection.
+ScholarshipStudent
+
+Overrides role() and summary()
+
+The chain contains two inheritance steps. Person provides shared identity, while Student and ScholarshipStudent specialize it.
+
+Reportable declares summary(). An interface reference can point to a ScholarshipStudent.
+
+Reportable item = scholarshipStudent;
+item.summary();
+
+Runtime dispatch selects the overridden summary().
 
 ## Slide 6
 
-Java object model
+Course26
 
-02
+Unit 3: packages and exception handling
 
-03
+package edu.campus;
 
-Course
+public class RegistrationException
+    extends Exception {
+  public RegistrationException(String message) {
+    super(message);
+  }
+}
 
-Enrollment
+Service methods declare throws RegistrationException and throw it when a registration rule fails. The CLI catches the error; the API maps it to a response. A finally block closes the HTTP exchange.
 
-04
+Validation fails
+throw RegistrationException
 
-Service and storage
+Caller catches the exception
+Display a useful error
 
-StudentService coordinates changes. Repository defines load/save. FileRepository and JdbcRepository provide interchangeable storage implementations.
-
-01
-
-Student hierarchy
-
-Person is abstract. Student adds USN, department and semester. ScholarshipStudent overrides role() and summary(). Both inheritance links appear in the source.
-
-A Java record holds code, title, credits, capacity, instructor and schedule. Course implements Reportable.summary().
-
-A Java record joins student and course IDs. It stores registration time, status and grade. Withdrawal preserves its history.
+Cleanup still runs
+finally closes the exchange
 
 ## Slide 7
 
-Verified
-results
+Unit 4:
+threads
 
-72 backend checks passed: 38 domain, persistence, JSON and concurrency checks, 26 HTTP checks, and 8 authorization checks with a mock provider. The production thread demo also ran successfully.
+Five Java tasks compete for one available seat. synchronized keeps the check and registration together: one request succeeds and four are rejected.
 
-Passed backend checks
+The live demo returns real thread IDs, timing and results.
+
+Concurrent Java
+requests
+
+1
 
 5
 
-72
-
-Requests competing for one seat
+Seat available
 
 Course26
 
 ## Slide 8
 
-Constructors
+Course26
 
-Polymorphism
+Registration workflow and data model
 
-Student(String name, String email, String usn) {
-  this(UUID.randomUUID().toString(), name,
-       email, usn, "Computer Science", 1);
-}
+Choose student
+and course
 
-Person is abstract.
-Student extends Person.
-ScholarshipStudent extends Student.
+Valid IDs,
+no duplicate,
+seat available?
 
-saveStudent(Map<String,Object> input)
-saveStudent(String id, Map<String,Object> input)
-The parameter list selects the overload.
+Persist
+atomically
 
-Reportable person = new ScholarshipStudent(...);
-System.out.println(person.summary());
-Java calls the subclass implementation.
+View student
+record
 
-this(...) delegates to another constructor.
-MAX_SEMESTER is a static class constant.
-main(...) starts the application without an object.
+Yes
 
-ScholarshipStudent overrides role() and summary().
-The reference exposes the Reportable contract.
-Runtime dispatch uses the actual object's method.
+No: reject request
+
+Student
+
+id (PK)
+usn, name, email
+
+Enrollment
+
+student_id (FK)
+course_id (FK)
+status, grade
+
+Course
+
+id (PK)
+code, credits, capacity
 
 ## Slide 9
 
-Registration
-safeguards
+Course26
 
-Validation
+Open the working project
 
-Synchronization
+Use the workspace to maintain students and courses, register a student, update grades and inspect academic records. Menus and lists expose the working flows.
 
-Reject invalid input, unknown records, duplicate enrollment and full courses. RegistrationException supplies an actionable message and response status.
+The thread demo runs competing Java tasks and shows the accepted and rejected results.
 
-A synchronized service method protects the full check-and-save operation in one JVM. The production demo accepted one of five contenders for the final seat.
+Each button opens the live deployment in your browser.
 
-Persistence
+Open Course26 website  →
 
-File writes preserve committed data. PostgreSQL saves lock campus_meta, compare its revision and roll back stale changes. Separate JVMs need database coordination.
+Open management workspace  →
+
+Run Java thread demo  →
 
 ## Slide 10
 
-Registration
-workflow
-
-Authenticate the administrator in live mode. Load the student and course. Reject missing records, duplicate registration and a full course. Persist the enrollment, then show the saved academic record.
-
-1. Choose a student and course
-
-2. Validate and save the enrollment
-
-3. Open records or withdraw
-
-## Slide 11
-
-Create
-
-Register
-
-Complete
-
-Inspect
-
-Demonstration
-
-Create Demo QA Student through the actual web interface. Validate the email, USN and semester. The service returns the saved record.
-
-Register Rohan for Data Structures. The service checks both IDs, rejects duplicates and respects the course capacity.
-
-Update the enrollment to Completed with grade A. Completion requires a valid grade, so incomplete academic results cannot pass validation.
-
-Open academic records. The verified browser result showed Data Structures, 3 credits, Completed and A. Run /demo to inspect concurrent Java requests.
-
-## Slide 12
-
-Console and API
-
-ConsoleApp supports student and course maintenance, registration, withdrawal, grades and records. It calls StudentService directly. The HTTP API calls that same service from the browser. Demo mode uses synthetic file-backed records.
-
-GET /api/courses
-
-POST /api/students
-
-POST /api/enrollments
-
-GET /api/records?studentId=...
-
-## Slide 13
-
-Meet Our Team
-
 Course26
 
-Harshal Gandhi
-1BM24CB026
+Verified results and conclusion
 
-Anjali
-1BM24CB008
+Domain, storage, JSON
+and concurrency
 
-Anuhya G
-1BM24CB011
+56
 
-Bhavya Singh
-1BM24CB018
+HTTP behavior
 
-B.M.S. College of Engineering
-Computer Science and Business Systems
-23BS5PCJAP: Java Programming
+26
 
-## Slide 14
+Authorization (mock)
 
-Viva
+11
 
-Course26
+Total passed checks
 
-Open the project
+93
 
-course26-ruddy.vercel.app
+Course26 combines the required Java console program with a deployed browser interface. The 93 checks cover domain rules, persistence, JSON, JDBC configuration, HTTP behavior and authorization.
 
-Explain your
-Java design
+Eleven authorization checks use a mock identity provider. Live Supabase PostgreSQL and administrator sign-in were confirmed separately.
 
-Why synchronize registration?
+View source on GitHub  →
 
-How does polymorphism work?
+## Clickable links
 
-Why use a repository interface?
+- Website: https://course26-ruddy.vercel.app
+- Management workspace: https://course26-ruddy.vercel.app/workspace
+- Java thread demo: https://course26-ruddy.vercel.app/demo
+- Source: https://github.com/harry-busy/java-project
 
-Run the live Java thread demo
-
-## Interactions and verification
-
-The agenda and closing viva prompts contain clickable links to relevant Canva slides. The closing slide links to https://course26-ruddy.vercel.app and https://course26-ruddy.vercel.app/demo. Hyperlinks are present in the native text formatting. The connector does not expose a true in-slide dropdown control, so this version uses a clickable menu and lists. No true dropdown is claimed. Test slide navigation in Canva Present mode after saving, because links may behave differently in exported formats.
-
-The deck records 72 passed backend checks: 38 domain/persistence/JSON/concurrency, 26 HTTP and 8 authorization checks against a mock provider. The production Java thread demo accepted one of five requests for a single seat and rejected four. Actual Supabase database connectivity remains unverified pending setup.
+Canva slides use hyperlinks; they do not contain application dropdown controls. The user explicitly selected clickable demo links.

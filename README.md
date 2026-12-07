@@ -2,7 +2,7 @@
 
 A working student and course management system for **23BS5PCJAP — Java Programming**, B.M.S. College of Engineering. The Java console and HTTP application share the same models, registration rules and repository. The browser follows the typography, animated illustration, pill navigation and curved marquee of the supplied Two26 reference, adapted to the confirmed flat `#85CED1` palette and academic content.
 
-**Published Java demo:** [course26-ruddy.vercel.app](https://course26-ruddy.vercel.app). The deployed health endpoint verifies Java **21.0.13.1**. Try the [Java concurrency laboratory](https://course26-ruddy.vercel.app/demo): five contenders for one seat produced one success and four rejections. The published site currently uses synthetic demo records; Supabase connection and durable storage verification remain pending.
+**Live Java application:** [course26-ruddy.vercel.app](https://course26-ruddy.vercel.app). The deployed health endpoint verifies Java **21.0.13.1**. Try the [Java concurrency laboratory](https://course26-ruddy.vercel.app/demo): five contenders for one seat produced one success and four rejections. Production health confirms mode live, PostgreSQL persistence and Java 21.0.13.1; the catalogue returns six Supabase courses. Unauthenticated student, enrollment and laboratory requests return 401. The user confirmed administrator sign-in opens the live workspace.
 
 ## Run locally
 
@@ -39,7 +39,7 @@ Demo mode seeds fictional students and six courses. Changes are saved in `data/d
 - Shared console workflow and file persistence; JDBC PostgreSQL repository for Supabase.
 - Supabase-verified live administrator access with a server-side UUID allowlist.
 
-The backend passes **72 checks**: 38 domain/persistence/JSON/concurrency, 26 HTTP integration and 8 authorization checks against a mock identity provider. These checks do not certify the pending real Supabase connection.
+The backend passes **93 checks**: 56 domain/persistence/JSON/JDBC/concurrency, 26 HTTP integration and 11 authorization checks against a mock identity provider. Real Supabase TLS/schema/RLS and six-course JDBC write/read were verified separately. Production health now confirms live PostgreSQL; the user confirmed administrator sign-in opens the live workspace.
 
 ## Routes and API
 
@@ -65,11 +65,11 @@ The current [Vercel Container Runtime](https://vercel.com/docs/functions/runtime
 3. Set the **live** environment values shown in `.env.example` through Vercel's environment editor. Use the Supabase session-pooler connection when IPv4 is needed. Keep TLS certificate verification enabled. Database credentials belong only on the server. The publishable key is intentionally public; never use a service-role key in its place.
 4. Import this GitHub repository into the intended Vercel project. Choose the **Container** framework preset; the root `Dockerfile` is its entry. Set `PORT=8080` to match the Java server. Deploy and verify `/api/health`, public courses, administrator sign-in, persistence after redeployment and denied unauthenticated access.
 
-The Vercel Java container deployment is complete and verified at the published URL above. Supabase setup SQL has been supplied; schema application, JDBC persistence and real administrator authentication still require verification. There is no silent fallback to demo data if a live database fails. The current public demo contains only fictional data and must not be used for real institutional records.
+The Vercel Java container deployment is complete and verified at the published URL above. Production health confirms mode live, PostgreSQL persistence and Java 21.0.13.1; the catalogue returns six Supabase courses. Unauthenticated student, enrollment and laboratory requests return 401. The user confirmed administrator sign-in opens the live workspace. There is no silent fallback to demo data if a live database fails. The earlier public file-backed demo contains only fictional data. Real local Supabase currently contains six courses and no student records.
 
 ## Academic materials
 
-`docs/` contains the six-page report (PDF, HTML and Markdown), 30-question viva guide, syllabus-to-code map, Mermaid diagrams, a presentation outline and an editable Excalidraw flowchart. Open `docs/system-flow.excalidraw` in Excalidraw to move nodes, edit notes and reconnect arrows. The 14-slide Canva deck based on the supplied reference has been saved; larger-font and expanded-content revisions are in progress. The repository also contains its slide-content notes.
+`docs/` contains the six-page report (PDF, HTML and Markdown), 30-question viva guide, syllabus-to-code map, Mermaid diagrams, a presentation outline and an editable Excalidraw flowchart. Open `docs/system-flow.excalidraw` in Excalidraw to move nodes, edit notes and reconnect arrows. The [10-slide Canva presentation](https://www.canva.com/d/UPyJetYWm4X9YAU) has all text at least 36 px and no viva slides; the corrected 93-check results and confirmed live sign-in are saved. Native export was not completed; no PPTX file is claimed. The repository also contains its slide-content notes.
 
 ## Source guide
 
@@ -95,4 +95,4 @@ The Vercel Java container deployment is complete and verified at the published U
 
 The user supplied the reference and stated authorization to reproduce it. The original reference hero animation and supplied-site font files are retained in `frontend/assets/`; course illustrations and academic content are original. See `docs/ASSETS.md` for provenance. The hero retains the reference's illustrated boards; it is not a newly commissioned Course26 animation. This is an adapted management application, and exact pixel parity across the reference's eleven studio pages has not been established.
 
-The PostgreSQL repository serializes revision-based snapshot updates for classroom-scale use. It is deliberately understandable for viva; it is not an optimized institution-wide SIS. The Vercel Java demo is deployed. Real Supabase schema/connection/admin verification remains pending, and the saved 14-slide Canva deck is being revised for larger fonts and expanded content.
+The PostgreSQL repository serializes revision-based snapshot updates for classroom-scale use. It is deliberately understandable for viva; it is not an optimized institution-wide SIS. The Vercel Java demo is deployed. Production health confirms mode live, PostgreSQL persistence and Java 21.0.13.1; the catalogue returns six Supabase courses. Unauthenticated student, enrollment and laboratory requests return 401. The user confirmed administrator sign-in opens the live workspace. The [10-slide Canva presentation](https://www.canva.com/d/UPyJetYWm4X9YAU) has all text at least 36 px and no viva slides; the corrected 93-check results and confirmed live sign-in are saved. Native export was not completed; no PPTX file is claimed.
