@@ -7744,6 +7744,8 @@ textarea.w-input, textarea.w-select {
 .section-about .about-para{max-width:13em}
 .project-detail-header{min-width:0}.project-name-text{overflow-wrap:anywhere}
 .source-course-unavailable{font-family:Neuemontreal,Arial,sans-serif;font-size:1em;padding:1em}
+/* Keep complete academic illustrations and diagram labels inside their frames. */
+img[src*="/course-"]:not([src*="badge"]){object-fit:contain!important;background:#E1EFED}
 @media(max-width:767px){.navbar-logo{width:9em;height:auto}}
 @media(prefers-reduced-motion:reduce){
  html,body{scroll-behavior:auto!important}.loader{display:none!important}
