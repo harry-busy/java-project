@@ -5,24 +5,57 @@
   const $$ = (s, root = document) => [...root.querySelectorAll(s)];
   const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function set(selector, value, root = document) { const e = $(selector, root); if(e) e.textContent = value; }
-  function sceneIndex(course, fallback = 0) {
-    const title = String(course?.title || '').toLowerCase();
-    const subjects = [/java/, /data structures|algorithm/, /database|sql/, /web/, /business|analytics/, /network/];
-    const found = subjects.findIndex(pattern => pattern.test(title));
-    return found < 0 ? ((fallback % 6) + 6) % 6 : found;
+  function sceneIndex(course) {
+    const title = String(course?.title || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    const seedSubjects = {
+      'java programming': 0,
+      'data structures': 1,
+      'database management': 2,
+      'web development': 3,
+      'business analytics': 4,
+      'computer networks': 5
+    };
+    if (Object.prototype.hasOwnProperty.call(seedSubjects, title)) return seedSubjects[title];
+    // Custom courses use a relevant subject only when their title/category identifies it.
+    // An unrelated course receives general academic artwork, never a random seeded subject.
+    const subject = `${title} ${String(course?.category || '').toLowerCase()}`;
+    const subjects = [
+      /\bjava\b/,
+      /\b(data structures?|algorithms?)\b/,
+      /\b(databases?|sql|postgresql|relational)\b/,
+      /\b(web|html|css|javascript|frontend|react)\b/,
+      /\b(business|analytics|statistics)\b/,
+      /\b(networks?|networking|protocols?|routing)\b/
+    ];
+    const found = subjects.findIndex(pattern => pattern.test(subject));
+    return found < 0 ? null : found;
   }
-  function poster(course, index = 0, wide = false, panel = '') {
-    // Galleries explore different academic scenes; course cards retain their subject illustration.
-    const scene = panel ? index % 6 : sceneIndex(course, index);
-    return `/reference-assets/course-${scene + 1}.svg`;
+  function sceneKey(course) {
+    const subject = sceneIndex(course);
+    return subject === null ? 'general' : String(subject + 1);
+  }
+  function poster(course, index = 0, detail = false) {
+    const subject = sceneKey(course);
+    return `/reference-assets/course-${subject}${detail ? `-detail-${index % 2 + 1}` : ''}.svg`;
+  }
+  function diagramDescription(course, index) {
+    const descriptions = [
+      ['Java classes and objects', 'Inheritance and interfaces'],
+      ['Tree data structure', 'Stacks and queues'],
+      ['Relational database relationships', 'Database transactions'],
+      ['Document Object Model', 'HTTP request and response'],
+      ['Business data and charts', 'Decision metrics'],
+      ['Network routes', 'Protocols and packets']
+    ];
+    return (descriptions[sceneIndex(course)] || ['Academic learning workflow', 'Student and course records'])[index % 2];
   }
   function hydrateCard(item, course, index) {
     const a = $('a.project-card', item); if(a) a.href = '/courses/' + encodeURIComponent(course.id);
     set('.project-name-text', course.title, item);
     set('.project-detail-text', `${course.code} · ${course.credits} credits · ${Math.max(0, Number(course.capacity)-Number(course.enrolled||0))} seats`, item);
     const code = $('.project-logo',item);
-    if(code) code.innerHTML = `<img class="project-logo-img" src="/reference-assets/course-badge-${sceneIndex(course,index)+1}.svg" alt="${escape(course.code)} course emblem">`;
-    $$('.project-card-img-wrapper img',item).forEach((im,i)=>{ im.src=poster(course,index+i);im.alt=`${course.title} · ${course.code}`;im.removeAttribute('srcset'); });
+    if(code) code.innerHTML = `<img class="project-logo-img" src="/reference-assets/course-badge-${sceneKey(course)}.svg" alt="${escape(course.code)} course emblem">`;
+    $$('.project-card-img-wrapper img',item).forEach((im,i)=>{ im.src=poster(course);im.alt=`${course.title} · ${course.code}`;im.removeAttribute('srcset'); });
     item.dataset.category = course.category || 'Courses';
     item.dataset.search = `${course.title} ${course.code} ${course.description || ''}`.toLowerCase();
   }
@@ -61,8 +94,16 @@
     if(content[0]){set('.prj-content-topic',course.category,content[0]);set('.content-para',course.description,content[0]);}
     if(content[1]){set('.prj-content-topic',`${course.code} · ${course.credits} credits`,content[1]);const body=$('.content-para',content[1]);if(body){body.innerHTML=`<p>Choose an existing student in the academic workspace. The Java service checks duplicate registrations and course capacity before committing the record.</p><dl class="reference-course-facts"><dt>Instructor</dt><dd>${escape(course.instructor)}</dd><dt>Schedule</dt><dd>${escape(course.schedule)}</dd><dt>Available seats</dt><dd>${Math.max(0,Number(course.capacity)-Number(course.enrolled||0))} of ${Number(course.capacity)}</dd></dl><a class="reference-register" data-registration-link href="/workspace?tab=enrollments&amp;course=${encodeURIComponent(course.id)}">Register for this course ↗</a>`;}}
     $$('.text-block-2').forEach((e,i)=>e.textContent=[course.code,`${course.credits} credits`,`${course.capacity} seats`,course.category][i%4]);
-    const notes=[`${course.credits} CREDITS`,course.schedule,course.instructor,`${Math.max(0,Number(course.capacity)-Number(course.enrolled||0))} SEATS AVAILABLE`,'DUPLICATE REGISTRATIONS ARE REJECTED','WITHDRAWALS PRESERVE ACADEMIC HISTORY'];
-    $$('.section-project-hero img,.section-project-content img').forEach((im,i)=>{im.src=poster(course,i,im.classList.contains('project-cover-img')||im.classList.contains('image-3'),notes[i%notes.length]);im.alt=`${course.title} · ${notes[i%notes.length]}`;im.removeAttribute('srcset');});
+    $$('.section-project-hero img').forEach(im=>{
+      im.src=poster(course);
+      im.alt=`${course.title} · original subject illustration`;
+      im.removeAttribute('srcset');
+    });
+    $$('.section-project-content img').forEach((im,index)=>{
+      im.src=poster(course,index,true);
+      im.alt=`${course.title}: ${diagramDescription(course,index)}`;
+      im.removeAttribute('srcset');
+    });
     fillCards($('.section-projects .projects-list'),courses.filter(c=>c.id!==course.id).slice(0,3));
   }
   // Original source contact triggers must not intercept real registration links.
