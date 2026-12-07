@@ -5,22 +5,23 @@
   const $$ = (s, root = document) => [...root.querySelectorAll(s)];
   const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function set(selector, value, root = document) { const e = $(selector, root); if(e) e.textContent = value; }
+  function sceneIndex(course, fallback = 0) {
+    const title = String(course?.title || '').toLowerCase();
+    const subjects = [/java/, /data structures|algorithm/, /database|sql/, /web/, /business|analytics/, /network/];
+    const found = subjects.findIndex(pattern => pattern.test(title));
+    return found < 0 ? ((fallback % 6) + 6) % 6 : found;
+  }
   function poster(course, index = 0, wide = false, panel = '') {
-    const title = course?.title || 'COURSE26';
-    const code = course?.code || 'JAVA PROGRAMMING';
-    const width = wide ? 1600 : 900, height = wide ? 900 : 1100;
-    const size = wide ? 1.4 : 1;
-    const lines = title.match(/.{1,22}(?:\s|$)|.{1,22}/g) || [title];
-    const text = lines.slice(0,3).map((v,i)=>`<text x="60" y="${height - 210 + i*65}" font-family="Impact,Arial,sans-serif" font-size="${58*size}" fill="#1B211F">${escape(v.trim())}</text>`).join('');
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><rect width="100%" height="100%" fill="${['#85CED1','#E1EFED','#FDF8F5'][index%3]}"/><path d="M-50 ${height*.64}Q${width*.25} ${height*.36} ${width*.5} ${height*.64}T${width+50} ${height*.58}" fill="none" stroke="#1B211F" stroke-width="${20*size}"/><g transform="translate(${width/2},${height*.36})"><circle r="${155*size}" fill="#FDF8F5" stroke="#1B211F" stroke-width="12"/><path d="M-100 55V-80L0-20 100-80V55L0 115z" fill="#85CED1" stroke="#1B211F" stroke-width="10" stroke-linejoin="round"/></g><text x="60" y="90" font-family="Arial,sans-serif" font-size="${28*size}" fill="#1B211F">COURSE26 / ${escape(code)}</text>${text}<text x="60" y="${height-50}" font-family="Arial,sans-serif" font-size="${25*size}" fill="#1B211F">${escape(panel || `${course?.credits ?? ''} CREDITS · ${course?.category || 'REGISTRATIONS & RECORDS'}`)}</text></svg>`;
-    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    // Galleries explore different academic scenes; course cards retain their subject illustration.
+    const scene = panel ? index % 6 : sceneIndex(course, index);
+    return `/reference-assets/course-${scene + 1}.svg`;
   }
   function hydrateCard(item, course, index) {
     const a = $('a.project-card', item); if(a) a.href = '/courses/' + encodeURIComponent(course.id);
     set('.project-name-text', course.title, item);
     set('.project-detail-text', `${course.code} · ${course.credits} credits · ${Math.max(0, Number(course.capacity)-Number(course.enrolled||0))} seats`, item);
     const code = $('.project-logo',item);
-    if(code) code.innerHTML = `<span class="reference-course-code">${escape(course.code)}</span>`;
+    if(code) code.innerHTML = `<img class="project-logo-img" src="/reference-assets/course-badge-${sceneIndex(course,index)+1}.svg" alt="${escape(course.code)} course emblem">`;
     $$('.project-card-img-wrapper img',item).forEach((im,i)=>{ im.src=poster(course,index+i);im.alt=`${course.title} · ${course.code}`;im.removeAttribute('srcset'); });
     item.dataset.category = course.category || 'Courses';
     item.dataset.search = `${course.title} ${course.code} ${course.description || ''}`.toLowerCase();

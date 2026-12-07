@@ -79,11 +79,29 @@ for i, card in enumerate(soup.select('.project-card')):
     put('.project-detail-text', 'Business Systems' if i == 4 else 'Computer Science', card)
     logo = card.select_one('.project-logo-img')
     if logo:
-        logo['src'] = f'/reference-assets/course-{i+1}.svg'
+        logo['src'] = f'/reference-assets/course-badge-{i+1}.svg'
         logo.attrs.pop('srcset', None)
         logo['alt'] = codes[i]
     for image in card.select('img.project-img,img.project-img-hover'):
-        image['alt'] = f'Visual artwork for {titles[i]}'
+        image['src'] = f'/reference-assets/course-{i+1}.svg'
+        image.attrs.pop('srcset',None)
+        image['alt'] = f'Original academic illustration for {titles[i]}'
+
+# Keep the source marquee geometry, using original academic scenes in place of
+# every studio portfolio photograph, product mockup and showcase video.
+for i,slide in enumerate(soup.select('.showcase-slide')):
+    slide.clear()
+    image=soup.new_tag('img',src=f'/reference-assets/course-{i%6+1}.svg')
+    image['class']='showcase-slide-img'
+    image['alt']=f'Original academic illustration for {titles[i%6]}'
+    slide.append(image)
+for wrapper in soup.select('.hero-video-bg'):
+    wrapper.attrs.pop('data-poster-url',None)
+    wrapper['data-video-urls']='/assets/hero.mp4'
+    for video in wrapper.select('video'):video.attrs.pop('style',None)
+    for source in wrapper.select('source'):
+        if 'mp4' in source.get('src',''):source['src']='/assets/hero.mp4'
+        else:source.decompose()
 put('.projects-end-para', 'THERE IS MORE TO EXPLORE. FIND YOUR NEXT COURSE.')
 for el in soup.select('.project-btn .project-btn-text,.project-btn .project-button-text'):
     el.string = 'See all courses'
@@ -173,7 +191,8 @@ if loaderlogo:
     loaderlogo.append(BeautifulSoup('<text x="725" y="550" text-anchor="middle" font-family="Mdnichrometest,Arial,sans-serif" font-size="240" font-weight="700" fill="#000">COURSE26</text>','html.parser'))
 
 for i,code in enumerate(codes):
-    (ASSETS/f'course-{i+1}.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="50" fill="#85CED1"/><text x="50" y="65" text-anchor="middle" font-family="Arial" font-size="42" fill="#000">{i+1:02}</text></svg>',encoding='utf8')
+    if not (ASSETS/f'course-{i+1}.svg').exists():
+        raise FileNotFoundError('The original academic illustration course-'+str(i+1)+'.svg must be present; do not replace it with a numbered placeholder.')
 for i in range(5):
     (ASSETS/f'step-{i+1}.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><rect width="160" height="160" fill="#85CED1"/><circle cx="80" cy="80" r="58" stroke="#000" stroke-width="2" fill="none"/><text x="80" y="98" text-anchor="middle" font-family="Arial" font-size="50" fill="#000">{i+1:02}</text></svg>',encoding='utf8')
 
