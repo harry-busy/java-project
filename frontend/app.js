@@ -87,7 +87,7 @@ async function workspace(version){
   if(!['students','courses','enrollments','records'].includes(state.tab))state.tab='students';
   if(state.config.mode==='live'&&!state.token){accessPanel();return;}
   main.innerHTML='<section class="workspace"><div class="loading">Opening your workspace…</div></section>';
-  try{await loadWorkspace();if(version!==routeVersion)return;renderWorkspace();}
+  try{await loadWorkspace();if(version!==routeVersion)return;renderWorkspace();const chosenCourse=new URLSearchParams(location.search).get('course');if(chosenCourse&&state.courses.some(c=>c.id===chosenCourse)){history.replaceState({},'', '/workspace?tab=enrollments');await enrollForm(chosenCourse);}}
   catch(e){if(version!==routeVersion)return;if(e.status===401||e.status===403){accessPanel(e.message);return;}main.innerHTML=`<section class="workspace">${errorPanel(e.message)}</section>`;}
 }
 function accessPanel(message=''){main.innerHTML=`<section class="workspace"><div class="access-panel"><span class="eyebrow">Course26 · Academic administration</span><h2>A PLACE FOR<br>YOUR RECORDS.</h2><p>${esc(message||'Sign in with your authorised administrator account to manage student profiles, course registrations and academic records.')}</p><button class="button black" data-action="login">Administrator sign in <span class="arrow">↗</span></button><p class="footnote">Students and visitors can explore the public course catalogue.</p></div></section>`;}

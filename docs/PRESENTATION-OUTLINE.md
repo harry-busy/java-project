@@ -1,54 +1,35 @@
-# Presentation content and interaction plan
+# Course26 Canva presentation
 
-The user's PPT reference has not been supplied. This is a content-ready outline, not a claim that the final PPT/Canva deck exists. Team: Harshal Gandhi — 1BM24CB026; Anuhya G — 1BM24CB011; Anjali — 1BM24CB008; Bhavya Singh — 1BM24CB018. Guide name remains to be confirmed. The backend passed 66 local checks: 38 domain/persistence/JSON/concurrency, 21 HTTP and 7 mock-provider authorization.
+The 14-slide Canva draft uses the exact user-supplied template, [White Blue and Grey Modern Startup Pitch Deck Presentation](https://www.canva.com/templates/EAGqwpf_JeA/) by Nirmana Visual, at 1920 × 1080.
 
-## Suggested slides
+**Status:** all 14 slides contain the Course26 material and have been visually reviewed. The content changes remain in an editing transaction until the user approves the displayed preview and the Canva commit succeeds. The existing saved copy may still show the original template until then.
 
-| Slide | Content | Suggested interaction |
-| --- | --- | --- |
-| 1. Project title | Student and Course Management System; Java Programming mini-project; team details | Click **Start** to open an agenda |
-| 2. Problem and objectives | Student/course records, registration conflicts, single coherent workflow | Click three workflow links to jump to relevant slides |
-| 3. Scope | Student records, courses, registrations, records view, console and web interfaces | Expand optional detail in speaker notes or linked appendix |
-| 4. User journey | Browse course, register student, enroll, view record, drop | Click each step to its demonstration screenshot |
-| 5. Architecture | Browser/CLI -> Java service -> repository -> local file/Supabase | Link Java/API/database blocks to technical appendix |
-| 6. Class diagram | Person -> Student -> ScholarshipStudent, Reportable, Course, Enrollment, service | Show inheritance first, then associations |
-| 7. Java concept mapping | Constructors, this/static, overload/override, polymorphism, packages | Click concept names to code excerpts |
-| 8. Registration algorithm | Validation, eligibility, duplicate/capacity checks, atomic save | Progressive reveal follows one actual request |
-| 9. Exceptions | Expected duplicate/full failures, meaningful messages, recovery | Click **See failure case** to screenshot |
-| 10. Concurrency | Two threads compete for one seat; JVM lock versus database lock | Reveal contenders, lock, one success, one conflict |
-| 11. Database | Students, courses, enrollments; keys and constraints | Click relationship to explain many-to-many enrollment |
-| 12. Live demonstration | Console menu and web workflow using synthetic records | Links to local/live application only when verified |
-| 13. Verification and limitations | Actual passed checks, pending cloud settings, limits of scope | **Details** link to evidence appendix |
-| 14. Conclusion | What works, Java concepts demonstrated, practical next steps | Return-to-agenda and questions links |
-| 15–18. Appendix | Selected code, API examples, concurrency result, viva prompts | Bidirectional back links |
+[Open the Canva design](https://www.canva.com/d/o60QlT8i1MNGZSJ)
 
-## Visual direction
+| Slide | Final subject |
+| --- | --- |
+| 1 | Course26 and the Student and Course Management System |
+| 2 | Clickable project menu |
+| 3 | Project overview and scope |
+| 4 | Java requirements from the assignment images |
+| 5 | Web/console, shared service and storage architecture |
+| 6 | Java object model and student inheritance hierarchy |
+| 7 | 72 passing backend checks and the production thread demonstration |
+| 8 | Constructor delegation, overloading and runtime polymorphism examples |
+| 9 | Validation, synchronization and persistence safeguards |
+| 10 | Native editable registration workflow steps |
+| 11 | Verified create/register/complete/inspect demonstration |
+| 12 | Console application and API routes |
+| 13 | The four team members and confirmed USNs |
+| 14 | Viva prompts and live project/demo links |
 
-Use the approved flat #85CED1, off-white and near-black, with black foreground text; avoid gradients. Keep diagrams readable on a projector. The website can use oversized editorial type, while technical slide content should use a calmer scale and enough space for code. Do not force the entire large system flowchart onto one slide: show an overview with linked detail slides.
+Team: Harshal Gandhi (1BM24CB026), Anuhya G (1BM24CB011), Anjali (1BM24CB008), Bhavya Singh (1BM24CB018).
 
-## Clickable behavior and dropdowns
+## Links and limitations
 
-PowerPoint hyperlinks and action buttons can implement a clickable agenda, return links and detail jumps. A true HTML dropdown is not a portable PowerPoint control. If the reference needs dropdown-like disclosure, implement it as linked detail slides or a deliberate trigger animation and test in the exact presentation application. A browser-based presentation can use real HTML disclosure controls, but that is a separate output format and should be chosen after seeing the reference.
+The native text contains agenda/viva hyperlinks and links to [Course26](https://course26-ruddy.vercel.app) and the [Java thread demo](https://course26-ruddy.vercel.app/demo). A true in-slide dropdown control is not available through this connector, so the presentation uses a clickable menu and lists. Validate slide navigation in Canva Present mode after saving; exported formats can handle links differently.
 
-## Suggested speaker transitions
+The deck reports 72 local backend checks: 38 domain/persistence/JSON/concurrency, 26 HTTP and 8 mock-provider authorization checks. The actual production thread demo accepted one of five contenders for a single seat and rejected four. Actual Supabase database connectivity remains pending and is not claimed as tested.
 
-After the problem slide: "The central operation is a registration. We designed the model around a student, a course and the enrollment that connects them."
+`PRESENTATION-CONTENT.md` backs up all authored slide wording. This outline/status file is not a substitute for the Canva presentation.
 
-After the class diagram: "Both interfaces call the same Java service, so the rules do not depend on whether a user works from the console or browser."
-
-Before concurrency: "A capacity check is only reliable if another request cannot take the same final seat before the first request saves."
-
-Before limitations: "These are the results we verified in this build. The remaining items are improvements or configuration steps, so we have kept them separate from completed features."
-
-## Inputs still needed for final deck
-
-- The presentation reference and desired final format.
-- Any required college template/logo or guide name.
-- Screenshots for the verified local browser flow: Demo QA Student creation; Rohan in Data Structures; 3 credits / Completed / A. Backend test outcomes are recorded in REPORT.md.
-- A public deployment URL only after deployment is resumed and verified; Vercel deployment is intentionally deferred.
-
-Use `VIVA.md` to rehearse the questions that may follow these slides. Do not present the draft as a finished reference-matched PPT.
-
-## Current evidence and remaining setup
-
-Use the 66 passing local backend checks and the verified browser flow as the current demonstration evidence. The Supabase project URL/public key are provided, while JDBC credentials, schema application and the administrator Auth UUID remain pending. No real Supabase test or live deployment is claimed. The user has deferred Vercel deployment and has not yet supplied the PPT reference.

@@ -4,7 +4,7 @@ Topic 1: **Student and Course Management System (registration, records)**.
 
 The supplied assignment requires a console-based Java application. The website is an additional interface. Unit 4 is not mandatory for Topic 1 in the assignment, but synchronized multithreading is included at the user's request. Unit 5 remains optional.
 
-This map uses the agreed class names. The core mappings were checked against `backend/src/main/java/edu/campus/`; 66 local backend checks have passed (38 domain/persistence/JSON/concurrency, 21 HTTP, 7 mock-provider authorization). Real Supabase verification is pending and Vercel deployment is intentionally deferred.
+This map uses the agreed class names. The core mappings were checked against `backend/src/main/java/edu/campus/`; 72 local backend checks have passed (38 domain/persistence/JSON/concurrency, 26 HTTP, 8 mock-provider authorization). The Java demo is deployed at https://course26-ruddy.vercel.app with Java 21.0.13.1 verified. Its `/demo` laboratory produced one success and four rejections for five contenders and one seat. Real Supabase schema/connection/admin verification remains pending; setup SQL has been supplied.
 
 | Requirement | Where to demonstrate it | What to explain |
 | --- | --- | --- |
@@ -34,4 +34,4 @@ The evaluation shown totals five marks: implementation/functionality (2), applic
 
 ## Documentation status
 
-Confirmed team: Harshal Gandhi — 1BM24CB026; Anuhya G — 1BM24CB011; Anjali — 1BM24CB008; Bhavya Singh — 1BM24CB018. The PPT reference is pending, so `PRESENTATION-OUTLINE.md` prepares the content and interaction plan without claiming a finished slide deck. `system-flow.excalidraw` is an editable diagram; open it in Excalidraw using **Open / Load from file**. `system-flow.svg` is its shareable static companion. `DIAGRAMS.md` contains editable Mermaid definitions.
+Confirmed team: Harshal Gandhi — 1BM24CB026; Anuhya G — 1BM24CB011; Anjali — 1BM24CB008; Bhavya Singh — 1BM24CB018. A 14-slide Canva deck based on the supplied PPT reference has been saved; larger-font and expanded-content revisions are in progress. `PRESENTATION-OUTLINE.md` and `PRESENTATION-CONTENT.md` retain the content and interaction notes. `system-flow.excalidraw` is an editable diagram; open it in Excalidraw using **Open / Load from file**. `system-flow.svg` is its shareable static companion. `DIAGRAMS.md` contains editable Mermaid definitions.

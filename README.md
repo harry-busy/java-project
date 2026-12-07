@@ -2,6 +2,8 @@
 
 A working student and course management system for **23BS5PCJAP — Java Programming**, B.M.S. College of Engineering. The Java console and HTTP application share the same models, registration rules and repository. The browser follows the typography, animated illustration, pill navigation and curved marquee of the supplied Two26 reference, adapted to the confirmed flat `#85CED1` palette and academic content.
 
+**Published Java demo:** [course26-ruddy.vercel.app](https://course26-ruddy.vercel.app). The deployed health endpoint verifies Java **21.0.13.1**. Try the [Java concurrency laboratory](https://course26-ruddy.vercel.app/demo): five contenders for one seat produced one success and four rejections. The published site currently uses synthetic demo records; Supabase connection and durable storage verification remain pending.
+
 ## Run locally
 
 Install Java 21 or newer and set `JAVA_HOME` if Java is not on your PATH. No Node.js, Maven or frontend build step is needed.
@@ -37,6 +39,8 @@ Demo mode seeds fictional students and six courses. Changes are saved in `data/d
 - Shared console workflow and file persistence; JDBC PostgreSQL repository for Supabase.
 - Supabase-verified live administrator access with a server-side UUID allowlist.
 
+The backend passes **72 checks**: 38 domain/persistence/JSON/concurrency, 26 HTTP integration and 8 authorization checks against a mock identity provider. These checks do not certify the pending real Supabase connection.
+
 ## Routes and API
 
 | Route | Purpose |
@@ -46,6 +50,7 @@ Demo mode seeds fictional students and six courses. Changes are saved in `data/d
 | `/courses/{id}` | Course details and registration entry |
 | `/about` | Project explanation and confirmed team |
 | `/workspace` | Student/course administration |
+| `/demo` | Actual Java concurrency experiment with isolated synthetic records |
 | `/workspace?tab=enrollments` | Registration history and results |
 | `/workspace?tab=records` | Individual academic records |
 
@@ -60,11 +65,11 @@ The current [Vercel Container Runtime](https://vercel.com/docs/functions/runtime
 3. Set the **live** environment values shown in `.env.example` through Vercel's environment editor. Use the Supabase session-pooler connection when IPv4 is needed. Keep TLS certificate verification enabled. Database credentials belong only on the server. The publishable key is intentionally public; never use a service-role key in its place.
 4. Import this GitHub repository into the intended Vercel project. Choose the **Container** framework preset; the root `Dockerfile` is its entry. Set `PORT=8080` to match the Java server. Deploy and verify `/api/health`, public courses, administrator sign-in, persistence after redeployment and denied unauthenticated access.
 
-There is no silent fallback to demo data if a live database fails. No real cloud connection or deployment is claimed until the target project and credentials have been supplied and tested. A public demo deployment should contain only fictional data and must not be used for real records.
+The Vercel Java container deployment is complete and verified at the published URL above. Supabase setup SQL has been supplied; schema application, JDBC persistence and real administrator authentication still require verification. There is no silent fallback to demo data if a live database fails. The current public demo contains only fictional data and must not be used for real institutional records.
 
 ## Academic materials
 
-`docs/` contains the six-page report (PDF, HTML and Markdown), 30-question viva guide, syllabus-to-code map, Mermaid diagrams, a presentation outline and an editable Excalidraw flowchart. Open `docs/system-flow.excalidraw` in Excalidraw to move nodes, edit notes and reconnect arrows. The final PPT awaits the user's reference; the outline is not presented as a finished deck.
+`docs/` contains the six-page report (PDF, HTML and Markdown), 30-question viva guide, syllabus-to-code map, Mermaid diagrams, a presentation outline and an editable Excalidraw flowchart. Open `docs/system-flow.excalidraw` in Excalidraw to move nodes, edit notes and reconnect arrows. The 14-slide Canva deck based on the supplied reference has been saved; larger-font and expanded-content revisions are in progress. The repository also contains its slide-content notes.
 
 ## Source guide
 
@@ -90,4 +95,4 @@ There is no silent fallback to demo data if a live database fails. No real cloud
 
 The user supplied the reference and stated authorization to reproduce it. The original reference hero animation and supplied-site font files are retained in `frontend/assets/`; course illustrations and academic content are original. See `docs/ASSETS.md` for provenance. The hero retains the reference's illustrated boards; it is not a newly commissioned Course26 animation. This is an adapted management application, and exact pixel parity across the reference's eleven studio pages has not been established.
 
-The PostgreSQL repository serializes revision-based snapshot updates for classroom-scale use. It is deliberately understandable for viva; it is not an optimized institution-wide SIS. Real Supabase credentials, Vercel authentication and the PPT reference are external prerequisites still to be supplied.
+The PostgreSQL repository serializes revision-based snapshot updates for classroom-scale use. It is deliberately understandable for viva; it is not an optimized institution-wide SIS. The Vercel Java demo is deployed. Real Supabase schema/connection/admin verification remains pending, and the saved 14-slide Canva deck is being revised for larger fonts and expanded content.

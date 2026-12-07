@@ -51,7 +51,7 @@ One student can have many enrollments, and one course can have many enrollments.
 
 ### Deployment
 
-The intended Vercel deployment runs the Java HTTP server in an OCI container and serves the frontend from the same origin. Supabase holds durable PostgreSQL records. Container state must not be treated as durable cloud data. Current Vercel documentation supports this container deployment mode in beta. Deployment is intentionally deferred at the user's request; Supabase connection/schema/admin setup and real-provider verification are still pending.
+The public Java demo is deployed at [Course26](https://course26-ruddy.vercel.app), with Java **21.0.13.1** verified through its health endpoint. One container serves the frontend and API on the same origin. It currently uses synthetic demo records and container-local file storage. Durable Supabase PostgreSQL connection, schema application and real administrator verification remain pending; container files must not be treated as durable institutional records.
 
 The large editable diagram is provided in `system-flow.excalidraw`; its SVG companion and the Mermaid definitions in `DIAGRAMS.md` support reports and presentations.
 
@@ -134,12 +134,12 @@ This global revision design is straightforward for a small project and protects 
 
 ## 6. Demonstration and verification record
 
-The backend passed **66 local checks**: **38** domain/persistence/JSON/concurrency, **21** HTTP integration and **7** authorization checks against a **mock identity provider**. Real Supabase connectivity and deployment are separate, unverified stages.
+The backend passed **72 local checks**: **38** domain/persistence/JSON/concurrency, **26** HTTP integration and **8** authorization checks against a **mock identity provider**. The public Java deployment is verified; real Supabase connectivity remains unverified.
 
 | Area | Verified result |
 | --- | --- |
 | Compilation and domain | Java compiled; creation/editing, validation and duplicate rejection passed |
-| Capacity and concurrency | Two contenders for one seat: one success, one conflict; no overselling |
+| Capacity and concurrency | Published `/demo`: five contenders for one seat produced one success and four rejections; no overselling |
 | Records and withdrawal | Completion/grade validation, credit counts, retained withdrawal history and re-enrollment passed |
 | Local persistence | File-backed state survived a new service instance; stale writes and corrupt data were rejected |
 | HTTP behavior | Creation/editing/enrollment/records, duplicate 409, malformed JSON 400 and unknown route 404 passed |
@@ -154,11 +154,11 @@ The actual web interface was used to create **Demo QA Student**. **Rohan** was r
 | --- | --- | --- | --- |
 | Data Structures | 3 | Completed | A |
 
-This browser flow used synthetic local data. Further interface/device checks are pending.
+This browser flow used synthetic data. The published `/demo` runs actual concurrent Java service calls against an isolated temporary file, reports worker timings and preserves the main records.
 
 ### Configuration and deployment status
 
-The Supabase URL/public key are provided; JDBC credentials, schema application and administrator Auth UUID remain pending. **No real Supabase write/read or real-provider authentication is claimed. Vercel deployment is deferred at the user's request.** The final PPT awaits its reference.
+The Vercel demo is online at [course26-ruddy.vercel.app](https://course26-ruddy.vercel.app). Supabase setup SQL has been supplied; schema, JDBC connection and administrator verification are pending. **No real Supabase write/read or real-provider authentication is claimed.** The 14-slide Canva deck has been saved; larger-font and expanded-content revisions are in progress.
 
 Test sources: `DomainTest`, `HttpTest` and `AuthTest` in `backend/src/test/java/edu/campus/`.
 
@@ -170,11 +170,11 @@ Java connects student records, courses and enrollment decisions through one shar
 
 Local file mode supports the academic demonstration. Live mode is implemented for JDBC PostgreSQL persistence and verified, allowlisted Supabase administrators. The web interface supplements the required console program; both call the same service.
 
-The global revision approach favors clarity over high write throughput. Student self-service, prerequisites, timetable conflicts and institutional grade approval are extensions. The 66 local backend checks and documented browser flow passed. Real Supabase verification awaits configuration; Vercel deployment is deferred; the final PPT awaits its reference.
+The global revision approach favors clarity over high write throughput. Student self-service, prerequisites, timetable conflicts and institutional grade approval are extensions. The 72 local backend checks and documented browser flow passed. The Java demo is published on Vercel; durable Supabase verification remains pending. The saved 14-slide Canva deck is being revised for larger fonts and expanded content.
 
 ## 8. Submission package and presentation
 
-The repository includes the Java source, web source, database schema, run/deployment guidance, concept map, editable system flowchart and a 30-question viva guide. The slide-content outline is ready to adapt after the user's PPT reference is supplied. Team details are recorded above; verify the final printed spelling before submission.
+The repository includes the Java source, web source, database schema, run/deployment guidance, concept map, editable system flowchart and a 30-question viva guide. A 14-slide Canva deck based on the supplied reference has been saved. Larger-font and expanded-content revisions are in progress; slide-content notes are included in the repository. Team details are recorded above; verify the final printed spelling before submission.
 
 Every team member should be able to trace one registration from console/browser input to the Java service and repository, explain why duplicate/capacity checks exist, and point to each required Java concept in the source.
 
