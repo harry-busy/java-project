@@ -9,3 +9,6 @@ data/
 *.log
 node_modules/
 docs/report-page-*.png
+
+.vercel
+.env*

@@ -159,6 +159,30 @@ public final class HttpTest {
       check(
           request(base, "/api/courses", "GET", null).body().contains("#85CED1"),
           "Synthetic courses use the approved flat blue");
+      String studentsBefore = request(base, "/api/students", "GET", null).body();
+      HttpResponse<String> race =
+          request(base, "/api/demo/concurrency", "POST", "{\"capacity\":1,\"contenders\":5}");
+      check(race.statusCode() == 200, "Real concurrency laboratory responds");
+      Map<String, Object> result = (Map<String, Object>) Json.object(race.body()).get("data");
+      check(
+          ((Number) result.get("successes")).intValue() == 1
+              && ((Number) result.get("rejected")).intValue() == 4,
+          "Exactly one of five contenders receives the last seat");
+      List<Map<String, Object>> events = (List<Map<String, Object>>) result.get("events");
+      check(
+          events.size() == 5
+              && events.stream()
+                  .allMatch(
+                      event -> event.containsKey("thread") && event.containsKey("durationMs")),
+          "Laboratory returns actual worker events and timings");
+      check(
+          request(base, "/api/students", "GET", null).body().equals(studentsBefore),
+          "Laboratory does not change main student records");
+      check(
+          request(base, "/api/demo/concurrency", "POST", "{\"capacity\":0,\"contenders\":5}")
+                  .statusCode()
+              == 400,
+          "Laboratory bounds are validated");
       System.out.println("PASS: " + checks + " HTTP integration checks.");
     } finally {
       if (process != null) {

@@ -175,6 +175,18 @@ public final class ApiServer {
 
   private void api(HttpExchange x, String path) throws Exception {
     String method = x.getRequestMethod();
+    if (method.equals("POST") && path.equals("/api/demo/concurrency")) {
+      if (live)
+        throw new RegistrationException(
+            "The concurrency laboratory is available only in synthetic demo mode", 403);
+      Map<String, Object> input = body(x);
+      if (!input.keySet().equals(Set.of("capacity", "contenders")))
+        throw new RegistrationException("Provide capacity and contenders only");
+      int capacity = demoInteger(input, "capacity", 1, 10);
+      int contenders = demoInteger(input, "contenders", 2, 12);
+      send(x, 200, Map.of("data", concurrencyDemo(capacity, contenders)));
+      return;
+    }
     if (method.equals("GET") && path.equals("/api/config")) {
       send(
           x,
@@ -266,13 +278,16 @@ public final class ApiServer {
       throw new RegistrationException("Method not allowed", 405);
     Path file = frontend.resolve(path.startsWith("/") ? path.substring(1) : path).normalize();
     if (!file.startsWith(frontend)) throw new RegistrationException("Not found", 404);
-    String page = switch(path.replaceAll("/$", "")) {
-      case "" -> "reference-home.html";
-      case "/courses" -> "reference-catalog.html";
-      case "/about" -> "reference-about.html";
-      default -> path.startsWith("/courses/") ? "reference-course.html" : "";
-    };
-    if (!page.isEmpty() && Files.isRegularFile(frontend.resolve(page))) file = frontend.resolve(page);
+    String page =
+        switch (path.replaceAll("/$", "")) {
+          case "" -> "reference-home.html";
+          case "/courses" -> "reference-catalog.html";
+          case "/about" -> "reference-about.html";
+          case "/demo" -> "demo.html";
+          default -> path.startsWith("/courses/") ? "reference-course.html" : "";
+        };
+    if (!page.isEmpty() && Files.isRegularFile(frontend.resolve(page)))
+      file = frontend.resolve(page);
     if (Files.isDirectory(file)) file = file.resolve("index.html");
     if (!Files.isRegularFile(file)) {
       if (path.contains(".")) throw new RegistrationException("Not found", 404);
@@ -303,16 +318,28 @@ public final class ApiServer {
     x.getResponseHeaders().set("Cache-Control", "no-cache");
     if (name.startsWith("reference-") && extension.equals("html")) {
       String nonce = UUID.randomUUID().toString().replace("-", "");
-      String policy = contentSecurityPolicy
-          .replace("script-src 'self'", "script-src 'self' 'nonce-" + nonce + "'")
-          .replace("img-src 'self' data: blob:", "img-src 'self' data: blob: https://cdn.prod.website-files.com")
-          .replace("font-src 'self' data:", "font-src 'self' data: https://cdn.prod.website-files.com")
-          .replace("media-src 'self' blob:", "media-src 'self' blob: https://cdn.prod.website-files.com");
+      String policy =
+          contentSecurityPolicy
+              .replace("script-src 'self'", "script-src 'self' 'nonce-" + nonce + "'")
+              .replace(
+                  "img-src 'self' data: blob:",
+                  "img-src 'self' data: blob: https://cdn.prod.website-files.com")
+              .replace(
+                  "font-src 'self' data:",
+                  "font-src 'self' data: https://cdn.prod.website-files.com")
+              .replace(
+                  "media-src 'self' blob:",
+                  "media-src 'self' blob: https://cdn.prod.website-files.com");
       x.getResponseHeaders().set("Content-Security-Policy", policy);
-      byte[] html = Files.readString(file, StandardCharsets.UTF_8)
-          .replace("<script", "<script nonce=\"" + nonce + "\"").getBytes(StandardCharsets.UTF_8);
+      byte[] html =
+          Files.readString(file, StandardCharsets.UTF_8)
+              .replace("<script", "<script nonce=\"" + nonce + "\"")
+              .getBytes(StandardCharsets.UTF_8);
       if (x.getRequestMethod().equals("HEAD")) x.sendResponseHeaders(200, -1);
-      else { x.sendResponseHeaders(200, html.length); x.getResponseBody().write(html); }
+      else {
+        x.sendResponseHeaders(200, html.length);
+        x.getResponseBody().write(html);
+      }
       return;
     }
     if (x.getRequestMethod().equals("HEAD")) {
@@ -331,6 +358,121 @@ public final class ApiServer {
       x.getResponseBody().write(bytes);
     } catch (IOException ignored) {
       /* Disconnected clients must not crash other requests. */
+    }
+  }
+
+  private static int demoInteger(Map<String, Object> input, String key, int min, int max)
+      throws RegistrationException {
+    Object value = input.get(key);
+    try {
+      if (!(value instanceof Number)) throw new ArithmeticException();
+      int number = new java.math.BigDecimal(value.toString()).intValueExact();
+      if (number < min || number > max) throw new ArithmeticException();
+      return number;
+    } catch (RuntimeException error) {
+      throw new RegistrationException(key + " must be an integer from " + min + " to " + max);
+    }
+  }
+
+  /** An actual last-seat race against an isolated copy of the same production domain service. */
+  private static Map<String, Object> concurrencyDemo(int capacity, int contenders)
+      throws Exception {
+    Path directory = Files.createTempDirectory("course26-concurrency-");
+    ExecutorService workers = Executors.newFixedThreadPool(contenders);
+    try {
+      StudentService isolated =
+          new StudentService(new FileRepository(directory.resolve("lab.json")));
+      List<String> students = new ArrayList<>();
+      for (int i = 1; i <= contenders; i++) {
+        students.add(
+            isolated
+                .saveStudent(
+                    Map.of(
+                        "name",
+                        "Lab Student " + i,
+                        "email",
+                        "lab" + i + "@example.com",
+                        "usn",
+                        "LAB" + String.format("%03d", i),
+                        "department",
+                        "Concurrency Laboratory",
+                        "semester",
+                        1))
+                .get("id")
+                .toString());
+      }
+      String course =
+          isolated
+              .saveCourse(
+                  Map.of(
+                      "code",
+                      "LABJAVA",
+                      "title",
+                      "Java Concurrency Laboratory",
+                      "capacity",
+                      capacity,
+                      "credits",
+                      1))
+              .get("id")
+              .toString();
+      CountDownLatch start = new CountDownLatch(1);
+      List<Future<Map<String, Object>>> futures = new ArrayList<>();
+      for (int i = 0; i < contenders; i++) {
+        final int index = i;
+        futures.add(
+            workers.submit(
+                () -> {
+                  start.await();
+                  long began = System.nanoTime();
+                  String result, message;
+                  try {
+                    isolated.enroll(students.get(index), course);
+                    result = "success";
+                    message = "Registration committed to the isolated laboratory file";
+                  } catch (RegistrationException error) {
+                    if (error.status() != 409) throw error;
+                    result = "rejected";
+                    message = error.getMessage();
+                  }
+                  return Map.<String, Object>of(
+                      "student",
+                      "Lab Student " + (index + 1),
+                      "thread",
+                      Thread.currentThread().getName(),
+                      "result",
+                      result,
+                      "message",
+                      message,
+                      "durationMs",
+                      (System.nanoTime() - began) / 1_000_000.0);
+                }));
+      }
+      start.countDown();
+      List<Map<String, Object>> events = new ArrayList<>();
+      for (Future<Map<String, Object>> future : futures)
+        events.add(future.get(15, TimeUnit.SECONDS));
+      long successes =
+          events.stream().filter(event -> event.get("result").equals("success")).count();
+      if (successes != isolated.enrollments().size() || successes > capacity)
+        throw new IllegalStateException("Concurrency invariant failed");
+      return Map.of(
+          "capacity",
+          capacity,
+          "contenders",
+          contenders,
+          "successes",
+          successes,
+          "rejected",
+          contenders - successes,
+          "events",
+          events);
+    } finally {
+      workers.shutdownNow();
+      workers.awaitTermination(5, TimeUnit.SECONDS);
+      try (var paths = Files.walk(directory)) {
+        for (Path path : paths.sorted(Comparator.reverseOrder()).toList())
+          Files.deleteIfExists(path);
+      }
     }
   }
 }

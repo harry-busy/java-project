@@ -120,8 +120,16 @@ public final class AuthTest {
           config.body().contains("sb_publishable_test_only")
               && !config.body().contains("allowed-uuid"),
           "Public config excludes admin allowlist");
+      var deniedLab =
+          client.send(
+              HttpRequest.newBuilder(URI.create(base + "/api/demo/concurrency"))
+                  .header("Content-Type", "application/json")
+                  .POST(HttpRequest.BodyPublishers.ofString("{\"capacity\":1,\"contenders\":3}"))
+                  .build(),
+              HttpResponse.BodyHandlers.ofString());
+      check(deniedLab.statusCode() == 403, "Synthetic laboratory is disabled in live mode");
       System.out.println(
-          "PASS: 7 live-mode authorization checks against a mock identity provider.");
+          "PASS: 8 live-mode authorization checks against a mock identity provider.");
     } finally {
       identity.stop(0);
       if (process != null) {

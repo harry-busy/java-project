@@ -276,6 +276,8 @@ css+='''
 '''
 (OUT/'reference.css').write_text(css,encoding='utf8')
 html=recolor(str(soup))
+for original,local in manifest.items():
+    html=html.replace(original,local)
 # SVG parsing adjusts foreign-content attributes in HTML; preserve case for XML
 # consumers and for SVG plugins which inspect the source attribute name.
 html=html.replace('viewbox=','viewBox=').replace('textlength=','textLength=').replace('lengthadjust=','lengthAdjust=')
